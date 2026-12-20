@@ -3,24 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ayush Raj — Resume (2026)</title>
+    <title>Ayush Raj — Resume</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --ink: #111110;
-        --ink-soft: #373632;
-        --ink-muted: #5c5a54;
-        --cobalt: #143bff;
-        --vermilion: #e84a27;
+        --sage-deep: #5a7b4f;
+        --sage-mid: #b3c4ab;
+        --sage-pill: #c6d3bf;
+        --sage-text: #46633d;
+        --ink: #222621;
+        --ink-soft: #363a34;
         --paper: #ffffff;
-        --ivory: #f6f2ea;
-        --rule: #1d1d1a;
-        --rule-soft: rgba(17, 17, 16, 0.16);
+        --bg-screen: #e8ece5;
       }
 
       * {
@@ -36,10 +35,12 @@
       body {
         margin: 0;
         padding: 0;
-        background: #eae4d8;
+        background: var(--bg-screen);
         color: var(--ink);
-        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         -webkit-font-smoothing: antialiased;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
       }
 
       .toolbar {
@@ -49,274 +50,325 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 12px;
-        font-family: 'JetBrains Mono', monospace;
+        gap: 10px;
         font-size: 11px;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
+        font-weight: 600;
+        letter-spacing: 0.04em;
       }
 
       .toolbar a,
       .toolbar button {
         font: inherit;
-        text-transform: inherit;
-        letter-spacing: inherit;
-        padding: 7px 12px;
-        border: 1.5px solid var(--ink);
-        background: var(--paper);
-        color: var(--ink);
+        padding: 7px 14px;
+        border: 1.5px solid var(--sage-deep);
+        background: #fff;
+        color: var(--sage-deep);
         text-decoration: none;
         cursor: pointer;
-        box-shadow: 2px 2px 0 var(--ink);
+        border-radius: 4px;
       }
 
       .toolbar .primary-btn {
-        background: var(--cobalt);
+        background: var(--sage-deep);
         color: #fff;
-        border-color: var(--ink);
       }
 
+      /* Exact A4 Canvas — Two-Column Sage Layout */
       .page {
         width: 210mm;
         height: 297mm;
         margin: 12px auto 24px;
         background: var(--paper);
-        padding: 13mm 14mm 12mm;
-        box-shadow: 0 10px 30px rgba(17, 17, 16, 0.12);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+        box-shadow: 0 12px 34px rgba(34, 38, 33, 0.14);
+        display: grid;
+        grid-template-columns: 6mm 62mm 1fr;
         overflow: hidden;
       }
 
-      /* Header */
-      .header {
-        border-bottom: 2px solid var(--ink);
-        padding-bottom: 9px;
+      /* Thin deep-sage left accent strip */
+      .accent-bar {
+        background: var(--sage-deep);
+        height: 100%;
       }
 
-      .header-top {
+      /* Left Sage Sidebar */
+      .sidebar {
+        background: var(--sage-mid);
+        padding: 9mm 6mm 8mm;
         display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 12px;
+        flex-direction: column;
+        gap: 5.5mm;
+        color: var(--ink);
+        border-right: 1px solid rgba(90, 123, 79, 0.16);
+      }
+
+      .photo-wrap {
+        width: 44mm;
+        height: 44mm;
+        margin: 0 auto;
+        border-radius: 50%;
+        overflow: hidden;
+        background: #fff;
+        border: 3.5px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 4px 12px rgba(34, 38, 33, 0.12);
+        flex-shrink: 0;
+      }
+
+      .photo-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 14%;
+        display: block;
+      }
+
+      .side-contact {
+        display: flex;
+        flex-direction: column;
+        gap: 3.1mm;
+      }
+
+      .contact-item {
+        display: grid;
+        grid-template-columns: 6.8mm 1fr;
+        align-items: center;
+        gap: 2.2mm;
+        font-size: 6.9pt;
+        line-height: 1.32;
+        color: var(--ink);
+        word-break: break-word;
+      }
+
+      .contact-item a {
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .contact-item a:hover {
+        color: var(--sage-deep);
+        text-decoration: underline;
+      }
+
+      .icon-circle {
+        width: 6.6mm;
+        height: 6.6mm;
+        border-radius: 50%;
+        background: var(--sage-deep);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .side-section {
+        border-top: 1px solid rgba(90, 123, 79, 0.3);
+        padding-top: 3.5mm;
+      }
+
+      .side-heading {
+        margin: 0 0 2.6mm;
+        font-size: 8.6pt;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--sage-text);
+      }
+
+      .side-list {
+        margin: 0;
+        padding-left: 3.8mm;
+        font-size: 6.95pt;
+        line-height: 1.44;
+        color: var(--ink);
+      }
+
+      .side-list li {
+        margin-bottom: 1.8mm;
+      }
+
+      .side-list li strong {
+        font-weight: 700;
+        color: #181c17;
+      }
+
+      .url-list {
+        display: flex;
+        flex-direction: column;
+        gap: 2.1mm;
+        font-size: 6.35pt;
+        line-height: 1.3;
+      }
+
+      .url-item strong {
+        display: block;
+        font-size: 6.7pt;
+        font-weight: 700;
+        color: #181c17;
+      }
+
+      .url-item a {
+        color: var(--sage-text);
+        text-decoration: none;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+
+      /* Right Main Column */
+      .main-col {
+        display: flex;
+        flex-direction: column;
+        background: var(--paper);
+      }
+
+      .hero-banner {
+        background: var(--sage-deep);
+        color: #ffffff;
+        padding: 7.5mm 9mm 6.5mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
       }
 
       .name {
         margin: 0;
-        font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
-        font-size: 38pt;
-        font-weight: 900;
-        line-height: 0.84;
-        letter-spacing: -0.015em;
-        text-transform: uppercase;
-        color: var(--ink);
-      }
-
-      .role {
-        margin: 5px 0 6px;
-        font-size: 9.6pt;
-        font-weight: 600;
-        color: var(--ink-soft);
-      }
-
-      .contact-bar {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 3px 11px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 6.9pt;
-        color: var(--ink-muted);
-      }
-
-      .contact-bar a {
-        color: var(--ink);
-        text-decoration: none;
-        border-bottom: 1px solid rgba(20, 59, 255, 0.35);
-      }
-
-      .contact-bar a:hover {
-        color: var(--cobalt);
-      }
-
-      /* Section Heading */
-      .sec {
-        margin-top: 9px;
-      }
-
-      .sec-head {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        border-bottom: 1.5px solid var(--rule);
-        padding-bottom: 2.5px;
-        margin-bottom: 5.5px;
-      }
-
-      .sec-num {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 6.5pt;
-        font-weight: 600;
-        padding: 1.5px 4px;
-        background: var(--ink);
-        color: #fff;
-      }
-
-      .sec-title {
-        margin: 0;
-        font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
-        font-size: 13pt;
+        font-size: 27pt;
         font-weight: 800;
-        letter-spacing: 0.04em;
+        line-height: 0.96;
+        letter-spacing: 0.055em;
         text-transform: uppercase;
-        line-height: 1;
+        text-align: center;
+        color: #ffffff;
       }
 
-      .summary {
+      .hero-role {
+        margin: 2mm 0 2.6mm;
+        text-align: center;
+        font-size: 7.2pt;
+        font-weight: 600;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .hero-bio {
         margin: 0;
-        font-size: 8.2pt;
-        line-height: 1.44;
-        color: var(--ink-soft);
+        font-size: 7.15pt;
+        line-height: 1.42;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.96);
       }
 
-      /* Education */
-      .edu-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 10px;
-      }
-
-      .edu-row strong {
-        font-size: 9pt;
+      .hero-bio strong {
         font-weight: 700;
+        color: #ffffff;
       }
 
-      .meta-right {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 6.8pt;
-        color: var(--ink-muted);
-        white-space: nowrap;
+      .content {
+        padding: 4.2mm 9mm 5mm;
+        display: flex;
+        flex-direction: column;
+        gap: 3mm;
+        flex: 1;
       }
 
-      .subline {
-        margin: 1.5px 0 0;
-        font-size: 8pt;
-        color: var(--ink-soft);
+      /* Rounded Sage Section Pill Bar (exact match to template) */
+      .pill-heading {
+        margin: 0 0 1.9mm;
+        background: var(--sage-pill);
+        color: var(--sage-text);
+        font-size: 7.8pt;
+        font-weight: 800;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        padding: 1.3mm 3.8mm;
+        border-radius: 999px 0 0 999px;
+        margin-right: -9mm;
       }
 
-      /* Projects */
-      .item {
-        margin-bottom: 6.2px;
-        padding-bottom: 5.5px;
-        border-bottom: 1px solid var(--rule-soft);
+      .entry {
+        margin-bottom: 2.15mm;
       }
 
-      .item:last-child {
+      .entry:last-child {
         margin-bottom: 0;
-        padding-bottom: 0;
-        border-bottom: none;
       }
 
-      .item-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 8px;
+      .entry-title-row {
+        font-size: 7.65pt;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.025em;
+        color: var(--ink);
+        line-height: 1.28;
       }
 
-      .item-title {
-        font-size: 8.6pt;
+      .entry-title-row .sep {
+        color: var(--sage-deep);
+        font-weight: 600;
+        margin: 0 3px;
+      }
+
+      .entry-title-row a {
+        font-size: 6.7pt;
+        font-weight: 700;
+        text-transform: none;
+        letter-spacing: 0;
+        color: var(--sage-deep);
+        text-decoration: none;
+        word-break: break-all;
+      }
+
+      .entry-sub-url {
+        margin: 0.6mm 0 1mm;
+        font-size: 6.45pt;
+        font-weight: 600;
+        color: var(--sage-deep);
+      }
+
+      .entry-sub-url a {
+        color: var(--sage-deep);
+        text-decoration: none;
+      }
+
+      .bullets {
+        margin: 0;
+        padding-left: 3.8mm;
+        font-size: 6.85pt;
+        line-height: 1.34;
+        color: var(--ink-soft);
+      }
+
+      .bullets li {
+        margin-bottom: 0.65mm;
+      }
+
+      .bullets li strong {
         font-weight: 700;
         color: var(--ink);
       }
 
-      .item-tag {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 6.2pt;
-        font-weight: 600;
-        color: var(--cobalt);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-left: 5px;
-      }
-
-      .item-tag.verm {
-        color: var(--vermilion);
-      }
-
-      .item-links {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 6.4pt;
-        white-space: nowrap;
-      }
-
-      .item-links a {
-        color: var(--cobalt);
+      .bullets a {
+        color: var(--sage-deep);
+        font-weight: 700;
         text-decoration: none;
-        margin-left: 7px;
-        border-bottom: 1px solid rgba(20, 59, 255, 0.3);
       }
 
-      .item-desc {
-        margin: 2px 0 0;
-        font-size: 7.7pt;
-        line-height: 1.38;
+      .edu-item {
+        margin-bottom: 1.7mm;
+        font-size: 7.1pt;
+        line-height: 1.34;
         color: var(--ink-soft);
       }
 
-      .pr-list {
-        margin: 3.5px 0 0;
-        padding-left: 14px;
-        font-size: 7.45pt;
-        line-height: 1.38;
-        color: var(--ink-soft);
+      .edu-item:last-child {
+        margin-bottom: 0;
       }
 
-      .pr-list li {
-        margin-bottom: 1.5px;
-      }
-
-      .pr-list a {
-        color: var(--cobalt);
-        text-decoration: none;
-        font-weight: 600;
-      }
-
-      /* Skills Grid */
-      .skills-grid {
-        display: grid;
-        grid-template-columns: 112px 1fr;
-        gap: 3px 10px;
-        font-size: 7.7pt;
-        line-height: 1.38;
-      }
-
-      .skills-label {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 6.6pt;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
+      .edu-item strong {
         color: var(--ink);
-        padding-top: 1px;
-      }
-
-      .skills-val {
-        color: var(--ink-soft);
-      }
-
-      /* Footer */
-      .footer {
-        border-top: 1px solid var(--rule-soft);
-        padding-top: 5px;
-        display: flex;
-        justify-content: space-between;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 6.3pt;
-        color: var(--ink-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
+        font-weight: 700;
       }
 
       @media print {
@@ -333,14 +385,6 @@
           width: 210mm;
           height: 297mm;
         }
-        a {
-          color: inherit;
-        }
-        .contact-bar a,
-        .item-links a,
-        .pr-list a {
-          color: var(--cobalt);
-        }
       }
     </style>
   </head>
@@ -354,208 +398,225 @@
     </div>
 
     <main class="page">
-      <div>
-      <header class="header">
-        <div class="header-top">
-          <h1 class="name">Ayush Raj</h1>
+      <div class="accent-bar" aria-hidden="true"></div>
+
+      <!-- LEFT SAGE SIDEBAR -->
+      <aside class="sidebar">
+        <div class="photo-wrap">
+          <img src="./ayush-portrait.jpg" alt="Ayush Raj" />
         </div>
-          <p class="role">
-            B.Tech Computer Science (AI &amp; ML) · Software Engineering, LLM Tooling &amp; Full-Stack Builder
-          </p>
-          <div class="contact-bar">
-            <span>Bengaluru, Karnataka, India</span>
-            <a href="tel:+918603638125">+91 8603638125</a>
-            <a href="mailto:ayush882244@gmail.com">ayush882244@gmail.com</a>
-            <a href="https://github.com/ayush882244-crypto" target="_blank" rel="noreferrer">github.com/ayush882244-crypto</a>
-            <a href="https://www.linkedin.com/in/ayush-raj-b7b3522b4/" target="_blank" rel="noreferrer">linkedin.com/in/ayush-raj-b7b3522b4</a>
-            <a href="https://ayush882244-crypto.github.io/portfolio-v2/" target="_blank" rel="noreferrer">Portfolio V2</a>
+
+        <div class="side-contact">
+          <div class="contact-item">
+            <span class="icon-circle" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span><strong>Bengaluru</strong>, Karnataka, India</span>
           </div>
+
+          <div class="contact-item">
+            <span class="icon-circle" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <a href="tel:+918603638125">+91 8603638125</a>
+          </div>
+
+          <div class="contact-item">
+            <span class="icon-circle" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <a href="mailto:ayush882244@gmail.com">ayush882244@gmail.com</a>
+          </div>
+
+          <div class="contact-item">
+            <span class="icon-circle" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <a href="https://ayush882244-crypto.github.io/portfolio-v2/" target="_blank" rel="noreferrer">ayush882244-crypto.github.io/portfolio-v2/</a>
+          </div>
+
+          <div class="contact-item">
+            <span class="icon-circle" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </span>
+            <a href="https://www.linkedin.com/in/ayush-raj-b7b3522b4/" target="_blank" rel="noreferrer">linkedin.com/in/ayush-raj-b7b3522b4</a>
+          </div>
+
+          <div class="contact-item">
+            <span class="icon-circle" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            </span>
+            <a href="https://github.com/ayush882244-crypto" target="_blank" rel="noreferrer">github.com/ayush882244-crypto</a>
+          </div>
+        </div>
+
+        <div class="side-section">
+          <h2 class="side-heading">Skills</h2>
+          <ul class="side-list">
+            <li><strong>Python</strong> (CLI apps, Pillow, qrcode, Turtle graphics, venv)</li>
+            <li><strong>HTML, CSS &amp; JS</strong> (responsive UI, single-file LLM web tools)</li>
+            <li><strong>Shell / Bash</strong> (CLI pipes, permissions, arithmetic converters)</li>
+            <li><strong>Go</strong> (learning via Exercism &amp; S250 PRs)</li>
+            <li><strong>Git &amp; GitHub</strong> (branching, forks, pull requests, Pages Actions)</li>
+            <li><strong>AI &amp; LLM Concepts</strong> (tokenization, 3D embeddings, Groq API)</li>
+            <li><strong>Web &amp; Deployment</strong> (React/Vite, Plotly 3D, Firebase Hosting)</li>
+          </ul>
+        </div>
+
+        <div class="side-section">
+          <h2 class="side-heading">Live URLs</h2>
+          <div class="url-list">
+            <div class="url-item">
+              <strong>Resume PDF</strong>
+              <a href="https://ayush882244-crypto.github.io/portfolio-v2/resume/Ayush_Raj_Resume.pdf" target="_blank" rel="noreferrer">ayush882244-crypto.github.io/portfolio-v2/resume/Ayush_Raj_Resume.pdf</a>
+            </div>
+            <div class="url-item">
+              <strong>SAATHI Civic App</strong>
+              <a href="https://saathi-8b9bc.web.app/" target="_blank" rel="noreferrer">https://saathi-8b9bc.web.app/</a>
+            </div>
+            <div class="url-item">
+              <strong>LLM Pipeline Demo</strong>
+              <a href="https://ayush882244-crypto.github.io/portfolio-v2/demos/llm-pipeline/" target="_blank" rel="noreferrer">.../portfolio-v2/demos/llm-pipeline/</a>
+            </div>
+            <div class="url-item">
+              <strong>LLM Playground Demo</strong>
+              <a href="https://ayush882244-crypto.github.io/portfolio-v2/demos/llm-playground/" target="_blank" rel="noreferrer">.../portfolio-v2/demos/llm-playground/</a>
+            </div>
+            <div class="url-item">
+              <strong>ETHGlobal Showcase</strong>
+              <a href="https://ethglobal.com/showcase/newtons-lobby-d1rc8" target="_blank" rel="noreferrer">ethglobal.com/showcase/newtons-lobby-d1rc8</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT MAIN CONTENT -->
+      <div class="main-col">
+        <header class="hero-banner">
+          <h1 class="name">Ayush<br />Raj</h1>
+          <p class="hero-role">B.Tech CS (AI &amp; ML) · Software &amp; LLM Builder</p>
+          <p class="hero-bio">
+            First-year <strong>Computer Science student</strong> specializing in <strong>Artificial Intelligence &amp; Machine Learning</strong> at <strong>Newton School of Technology</strong>, Bengaluru. Learning from first principles and shipping <strong>public, verifiable projects</strong> spanning civic web apps, interactive <strong>LLM developer tools</strong>, Python/Bash utilities, and <strong>open-source Go pull requests</strong>. <strong>ETHGlobal Mumbai 2026</strong> participant.
+          </p>
         </header>
 
-        <section class="sec">
-          <div class="sec-head">
-            <span class="sec-num">01</span>
-            <h2 class="sec-title">Profile</h2>
-          </div>
-          <p class="summary">
-            First-year Computer Science student specializing in Artificial Intelligence &amp; Machine Learning at Newton School of Technology, Bengaluru. Building from first principles and shipping verifiable public work across civic web platforms, browser-based LLM developer tools, Python utilities, CS systems logs, and open-source Go pull requests. ETHGlobal Mumbai 2026 participant.
-          </p>
-        </section>
+        <div class="content">
+          <section>
+            <h2 class="pill-heading">Projects &amp; Live Demos</h2>
 
-        <section class="sec">
-          <div class="sec-head">
-            <span class="sec-num">02</span>
-            <h2 class="sec-title">Education</h2>
-          </div>
-          <div class="edu-row">
-            <strong>Newton School of Technology — Bachelor of Technology (B.Tech), Computer Science</strong>
-            <span class="meta-right">1st Year · Bengaluru, IN</span>
-          </div>
-          <p class="subline">Specialization: Artificial Intelligence &amp; Machine Learning</p>
-        </section>
-
-        <section class="sec">
-          <div class="sec-head">
-            <span class="sec-num">03</span>
-            <h2 class="sec-title">Selected Projects &amp; Live Demos</h2>
-          </div>
-
-          <div class="item">
-            <div class="item-top">
-              <div>
-                <span class="item-title">SAATHI (साथी) — AI-Powered Societal Problem Solving Platform</span>
-                <span class="item-tag">Live Web App</span>
+            <div class="entry">
+              <div class="entry-title-row">
+                SAATHI (साथी) <span class="sep">|</span> AI-Powered Civic Platform <span class="sep">|</span> 2026
               </div>
-              <span class="item-links">
-                <a href="https://saathi-8b9bc.web.app/" target="_blank" rel="noreferrer">saathi-8b9bc.web.app ↗</a>
-              </span>
+              <p class="entry-sub-url">
+                <a href="https://saathi-8b9bc.web.app/" target="_blank" rel="noreferrer">https://saathi-8b9bc.web.app/</a>
+              </p>
+              <ul class="bullets">
+                <li><strong>Civic reporting workflow</strong> built to simplify raising community issues including <strong>roads, streetlights, sanitation, and local infrastructure</strong>.</li>
+                <li>Deployed live on <strong>Firebase Hosting</strong> with <strong>Next.js App Router</strong> architecture for fast, readable web access.</li>
+              </ul>
             </div>
-            <p class="item-desc">
-              Civic-tech platform simplifying reporting for community concerns (roads, streetlights, sanitation, civic infrastructure). Deployed on Firebase Hosting with Next.js App Router architecture.
-            </p>
-          </div>
 
-          <div class="item">
-            <div class="item-top">
-              <div>
-                <span class="item-title">Newton&apos;s Lobby — ETHGlobal Mumbai 2026 Submission</span>
-                <span class="item-tag">Hackathon</span>
+            <div class="entry">
+              <div class="entry-title-row">
+                Newton&apos;s Lobby <span class="sep">|</span> ETHGlobal Mumbai <span class="sep">|</span> Nov 2026
               </div>
-              <span class="item-links">
-                <a href="https://ethglobal.com/showcase/newtons-lobby-d1rc8" target="_blank" rel="noreferrer">ETHGlobal Showcase ↗</a>
-              </span>
+              <p class="entry-sub-url">
+                <a href="https://ethglobal.com/showcase/newtons-lobby-d1rc8" target="_blank" rel="noreferrer">https://ethglobal.com/showcase/newtons-lobby-d1rc8</a>
+              </p>
+              <ul class="bullets">
+                <li>Official <strong>ETHGlobal Mumbai</strong> hackathon submission exploring <strong>decentralized infrastructure</strong> bridging physical locations and the digital economy.</li>
+                <li>Verified by an official <strong>Certificate of Participation</strong> signed by <strong>Kartik Talwar</strong>, Co-founder, ETHGlobal.</li>
+              </ul>
             </div>
-            <p class="item-desc">
-              Official submission for ETHGlobal Mumbai (Nov 5–7, 2026): decentralized infrastructure bridging physical locations and the digital economy. Verified by ETHGlobal Certificate of Participation signed by co-founder Kartik Talwar.
-            </p>
-          </div>
 
-          <div class="item">
-            <div class="item-top">
-              <div>
-                <span class="item-title">LLM Pipeline Explorer</span>
-                <span class="item-tag">HTML / JS · Plotly 3D</span>
+            <div class="entry">
+              <div class="entry-title-row">
+                LLM Pipeline Explorer <span class="sep">|</span> Interactive Visualizer <span class="sep">|</span> 2026
               </div>
-              <span class="item-links">
-                <a href="https://ayush882244-crypto.github.io/portfolio-v2/demos/llm-pipeline/" target="_blank" rel="noreferrer">Live Demo ↗</a>
-                <a href="https://github.com/ayush882244-crypto/llm-pipeline-explorer" target="_blank" rel="noreferrer">GitHub ↗</a>
-              </span>
+              <p class="entry-sub-url">
+                <a href="https://ayush882244-crypto.github.io/portfolio-v2/demos/llm-pipeline/" target="_blank" rel="noreferrer">Live Demo</a> &nbsp;·&nbsp;
+                <a href="https://github.com/ayush882244-crypto/llm-pipeline-explorer" target="_blank" rel="noreferrer">github.com/ayush882244-crypto/llm-pipeline-explorer</a>
+              </p>
+              <ul class="bullets">
+                <li>Built a standalone single-file visualizer covering <strong>Tokenizer (Part 1)</strong> and <strong>Plotly 3D Embeddings (Part 2)</strong> with a <strong>Closest Pairs</strong> semantic view.</li>
+                <li>Runs <strong>100% client-side</strong> with zero backend setup; published separately with <strong>PR #1</strong> on GitHub.</li>
+              </ul>
             </div>
-            <p class="item-desc">
-              Single-file interactive visualizer exploring how LLMs turn text into numbers: client-side Tokenizer (Part 1), interactive 3D Embeddings plot using Plotly (Part 2), and Closest Pairs semantic similarity breakdown. Repo &amp; PR #1 on GitHub.
-            </p>
-          </div>
 
-          <div class="item">
-            <div class="item-top">
-              <div>
-                <span class="item-title">LLM Playground — Groq API Workbench</span>
-                <span class="item-tag verm">Groq API · Client-Side</span>
+            <div class="entry">
+              <div class="entry-title-row">
+                LLM Playground <span class="sep">|</span> Groq API Workbench <span class="sep">|</span> 2026
               </div>
-              <span class="item-links">
-                <a href="https://ayush882244-crypto.github.io/portfolio-v2/demos/llm-playground/" target="_blank" rel="noreferrer">Live Demo ↗</a>
-                <a href="https://github.com/ayush882244-crypto/llm-playground" target="_blank" rel="noreferrer">GitHub ↗</a>
-              </span>
+              <p class="entry-sub-url">
+                <a href="https://ayush882244-crypto.github.io/portfolio-v2/demos/llm-playground/" target="_blank" rel="noreferrer">Live Demo</a> &nbsp;·&nbsp;
+                <a href="https://github.com/ayush882244-crypto/llm-playground" target="_blank" rel="noreferrer">github.com/ayush882244-crypto/llm-playground</a>
+              </p>
+              <ul class="bullets">
+                <li>Three-column dark-theme workbench supporting <strong>Groq-hosted models</strong> (<strong>openai/gpt-oss-120b</strong>, <strong>20b</strong>), <strong>Prompt Analysis</strong>, <strong>Speed</strong>, and <strong>Token Usage</strong> panels.</li>
+                <li>Uses browser-only <strong>sessionStorage</strong> for API keys and exports sanitized <strong>curl &amp; Python</strong> snippets; published with <strong>PR #1</strong> on GitHub.</li>
+              </ul>
             </div>
-            <p class="item-desc">
-              Three-column dark-theme browser workbench for Groq-hosted models (e.g., openai/gpt-oss-120b, openai/gpt-oss-20b) with Prompt Analysis, Speed &amp; Token Usage panels, session-only API key handling, and sanitized curl/Python code export. Repo &amp; PR #1 on GitHub.
-            </p>
-          </div>
 
-          <div class="item">
-            <div class="item-top">
-              <div>
-                <span class="item-title">Digital Detective — 9-Mission CS Foundations &amp; Converters</span>
-                <span class="item-tag">Shell / Bash · Python</span>
+            <div class="entry">
+              <div class="entry-title-row">
+                Digital Detective <span class="sep">|</span> 9-Mission CS Foundations <span class="sep">|</span> 2026
               </div>
-              <span class="item-links">
-                <a href="https://github.com/ayush882244-crypto/digital-detective-8092" target="_blank" rel="noreferrer">digital-detective-8092 ↗</a>
-              </span>
+              <p class="entry-sub-url">
+                <a href="https://github.com/ayush882244-crypto/digital-detective-8092" target="_blank" rel="noreferrer">https://github.com/ayush882244-crypto/digital-detective-8092</a>
+              </p>
+              <ul class="bullets">
+                <li>Completed <strong>9/9 missions</strong> covering IPOS, CLI pipes, OS processes &amp; permissions, compilers vs. interpreters, Git workflows, and networking.</li>
+                <li>Engineered <strong>regex-validated Bash &amp; Python</strong> decimal-to-binary/hex converters (<strong>number_converter.sh / .py</strong>).</li>
+              </ul>
             </div>
-            <p class="item-desc">
-              Completed 9/9 missions covering IPOS, CLI pipes, OS processes &amp; permissions, compilers vs. interpreters, Git workflows, and networking. Built regex-validated manual repeated-division Bash &amp; Python decimal-to-binary/hex converters (number_converter.sh / .py).
-            </p>
-          </div>
 
-          <div class="item">
-            <div class="item-top">
-              <div>
-                <span class="item-title">Ayush-8092 — Modular Visual Python &amp; QR Toolkit</span>
-                <span class="item-tag verm">Python · Pillow · qrcode</span>
+            <div class="entry">
+              <div class="entry-title-row">
+                Ayush-8092 <span class="sep">|</span> Modular Visual Python Toolkit <span class="sep">|</span> 2026
               </div>
-              <span class="item-links">
-                <a href="https://github.com/ayush882244-crypto/Ayush-8092" target="_blank" rel="noreferrer">GitHub ↗</a>
-              </span>
+              <p class="entry-sub-url">
+                <a href="https://github.com/ayush882244-crypto/Ayush-8092" target="_blank" rel="noreferrer">https://github.com/ayush882244-crypto/Ayush-8092</a>
+              </p>
+              <ul class="bullets">
+                <li>Composable scripts using <strong>Pillow, qrcode &amp; Turtle</strong> with a unified <strong>run_all.py</strong> runner, script-relative outputs, and documented macOS <strong>venv</strong> setup.</li>
+              </ul>
             </div>
-            <p class="item-desc">
-              Composable Python scripts (v0_1_pillow.py, v0_2_qrcode.py, v0_3_combined.py, homework_turtle.py) with unified run_all.py runner, script-relative output paths, pinned requirements.txt, and documented macOS virtual environment setup.
-            </p>
-          </div>
-        </section>
+          </section>
 
-        <section class="sec">
-          <div class="sec-head">
-            <span class="sec-num">04</span>
-            <h2 class="sec-title">Open-Source Contributions &amp; Coursework PRs</h2>
-          </div>
-          <div class="item-top">
-            <div>
-              <span class="item-title">System &amp; AI — Track S250 (nst-org/exercism-go)</span>
-              <span class="item-tag">5 Open PRs · +208 / −5 Lines</span>
+          <section>
+            <h2 class="pill-heading">Open-Source &amp; Coursework PRs</h2>
+            <div class="entry">
+              <div class="entry-title-row">
+                System &amp; AI (Track S250) <span class="sep">|</span> nst-org/exercism-go <span class="sep">|</span> +208 / −5
+              </div>
+              <p class="entry-sub-url">
+                Repo: <a href="https://github.com/ayush882244-crypto/S_and_AI_project_1" target="_blank" rel="noreferrer">https://github.com/ayush882244-crypto/S_and_AI_project_1</a>
+              </p>
+              <ul class="bullets">
+                <li><a href="https://github.com/nst-org/exercism-go/pull/38" target="_blank" rel="noreferrer">PR #38</a> (<strong>F1-0069</strong>): Anagram frequency-counter explanation (<strong>+34 / −0</strong>).</li>
+                <li><a href="https://github.com/nst-org/exercism-go/pull/35" target="_blank" rel="noreferrer">PR #35</a> (<strong>F2-0069</strong>): Verification task documentation (<strong>+55 / −0</strong>).</li>
+                <li><a href="https://github.com/nst-org/exercism-go/pull/37" target="_blank" rel="noreferrer">PR #37</a> (<strong>F3-0069</strong>): Zero-input edge-case note (<strong>+36 / −0</strong>).</li>
+                <li><a href="https://github.com/nst-org/exercism-go/pull/40" target="_blank" rel="noreferrer">PR #40</a> (<strong>F4-0069</strong>): Fixed <strong>Go slice examples</strong> in concepts/slices/about.md (<strong>+54 / −4</strong>).</li>
+                <li><a href="https://github.com/nst-org/exercism-go/pull/41" target="_blank" rel="noreferrer">PR #41</a> (<strong>F5-0069</strong>): Improved <strong>Diamond test description</strong> in cases_test.go (<strong>+29 / −1</strong>).</li>
+                <li>Other public repos &amp; forks: <strong>number-guessing-game</strong>, <strong>workbook</strong> (DevForge 10 PR Journey), <strong>vibe-engineering</strong>, and <strong>dev-sena</strong>.</li>
+              </ul>
             </div>
-            <span class="item-links">
-              <a href="https://github.com/ayush882244-crypto/S_and_AI_project_1" target="_blank" rel="noreferrer">S_and_AI_project_1 ↗</a>
-            </span>
-          </div>
-          <ul class="pr-list">
-            <li><a href="https://github.com/nst-org/exercism-go/pull/38" target="_blank" rel="noreferrer">PR #38</a> (F1-0069): Anagram frequency-counter explanation in <code>work/S250/F1-0069.md</code> (+34 / −0).</li>
-            <li><a href="https://github.com/nst-org/exercism-go/pull/35" target="_blank" rel="noreferrer">PR #35</a> (F2-0069): Verification task documentation in <code>work/S250/F2-0069.md</code> (+55 / −0).</li>
-            <li><a href="https://github.com/nst-org/exercism-go/pull/37" target="_blank" rel="noreferrer">PR #37</a> (F3-0069): Zero-input edge-case note in <code>work/S250/F3-0069.md</code> (+36 / −0).</li>
-            <li><a href="https://github.com/nst-org/exercism-go/pull/40" target="_blank" rel="noreferrer">PR #40</a> (F4-0069): Fixed Go slice examples in <code>concepts/slices/about.md</code> &amp; F4-0069.md (+54 / −4).</li>
-            <li><a href="https://github.com/nst-org/exercism-go/pull/41" target="_blank" rel="noreferrer">PR #41</a> (F5-0069): Improved Diamond test case description in <code>cases_test.go</code> &amp; F5-0069.md (+29 / −1).</li>
-          </ul>
-          <p class="item-desc" style="margin-top: 4px;">
-            <strong>Other GitHub repos &amp; forks:</strong> <em>number-guessing-game</em> (first original Python CLI build), <em>workbook</em> (DevForge 10 PR Journey fork), <em>vibe-engineering</em> (AI-assisted engineering workflow study fork), and <em>dev-sena</em> (community fork).
-          </p>
-        </section>
+          </section>
 
-        <section class="sec">
-          <div class="sec-head">
-            <span class="sec-num">05</span>
-            <h2 class="sec-title">Technical Skills &amp; Active Areas</h2>
-          </div>
-          <div class="skills-grid">
-            <span class="skills-label">Languages</span>
-            <span class="skills-val">Python, HTML &amp; CSS, Shell / Bash, Go (learning — Exercism &amp; S250 PRs), JavaScript / TypeScript (exploring)</span>
-            <span class="skills-label">Tools &amp; Systems</span>
-            <span class="skills-val">Git &amp; GitHub (branching, PRs, forks, GitHub Pages Actions), macOS / Unix CLI, Python venv, Binary/Hex/UTF-8, OS &amp; DNS basics</span>
-            <span class="skills-label">AI &amp; Web</span>
-            <span class="skills-val">Tokenization &amp; 3D embeddings concepts, Groq API integration, Plotly 3D, Pillow, qrcode, React / Vite / Next.js concepts, Firebase Hosting</span>
-            <span class="skills-label">Domains</span>
-            <span class="skills-val">AI &amp; Machine Learning (B.Tech specialization), civic web tools, developer tooling, decentralized identity concepts</span>
-          </div>
-        </section>
-
-        <section class="sec">
-          <div class="sec-head">
-            <span class="sec-num">06</span>
-            <h2 class="sec-title">Events &amp; Verification</h2>
-          </div>
-          <div class="edu-row">
-            <strong>ETHGlobal Mumbai — Certificate of Participation (Project: Newton&apos;s Lobby)</strong>
-            <span class="meta-right">Nov 5–7, 2026</span>
-          </div>
-          <p class="subline">
-            3-day official ETHGlobal hackathon (coding, workshops, keynotes, talks); certificate signed by Kartik Talwar, Co-founder, ETHGlobal.
-          </p>
-        </section>
+          <section>
+            <h2 class="pill-heading">Education</h2>
+            <div class="edu-item">
+              <strong>B.Tech, Computer Science (AI &amp; ML Specialization)</strong><br />
+              Newton School of Technology, Bengaluru · <strong>1st Year</strong>
+            </div>
+            <div class="edu-item">
+              <strong>ETHGlobal Mumbai — Certificate of Participation</strong><br />
+              Official 3-day hackathon (Nov 5–7, 2026) · Submitted <strong>Newton&apos;s Lobby</strong>
+            </div>
+          </section>
+        </div>
       </div>
-
-      <footer class="footer">
-        <span>Ayush Raj · Bengaluru, India</span>
-        <span>All links &amp; credentials verified · 2026</span>
-        <span>ayush882244-crypto.github.io/portfolio-v2</span>
-      </footer>
     </main>
   </body>
 </html>
