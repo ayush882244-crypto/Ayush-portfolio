@@ -85,7 +85,6 @@
         overflow: hidden;
       }
 
-      /* Thin deep-sage left accent strip */
       .accent-bar {
         background: var(--sage-deep);
         height: 100%;
@@ -134,6 +133,7 @@
         align-items: center;
         gap: 2.2mm;
         font-size: 6.9pt;
+        font-weight: 400;
         line-height: 1.32;
         color: var(--ink);
         word-break: break-word;
@@ -142,7 +142,7 @@
       .contact-item a {
         color: var(--ink);
         text-decoration: none;
-        font-weight: 600;
+        font-weight: 400;
       }
 
       .contact-item a:hover {
@@ -180,17 +180,13 @@
         margin: 0;
         padding-left: 3.8mm;
         font-size: 6.95pt;
+        font-weight: 400;
         line-height: 1.44;
         color: var(--ink);
       }
 
       .side-list li {
         margin-bottom: 1.8mm;
-      }
-
-      .side-list li strong {
-        font-weight: 700;
-        color: #181c17;
       }
 
       .url-list {
@@ -211,7 +207,7 @@
       .url-item a {
         color: var(--sage-text);
         text-decoration: none;
-        font-weight: 600;
+        font-weight: 400;
         overflow-wrap: anywhere;
       }
 
@@ -257,12 +253,7 @@
         font-size: 7.15pt;
         line-height: 1.42;
         font-weight: 400;
-        color: rgba(255, 255, 255, 0.96);
-      }
-
-      .hero-bio strong {
-        font-weight: 700;
-        color: #ffffff;
+        color: rgba(255, 255, 255, 0.95);
       }
 
       .content {
@@ -273,7 +264,6 @@
         flex: 1;
       }
 
-      /* Rounded Sage Section Pill Bar (exact match to template) */
       .pill-heading {
         margin: 0 0 1.9mm;
         background: var(--sage-pill);
@@ -310,32 +300,24 @@
         margin: 0 3px;
       }
 
-      .entry-title-row a {
-        font-size: 6.7pt;
-        font-weight: 700;
-        text-transform: none;
-        letter-spacing: 0;
-        color: var(--sage-deep);
-        text-decoration: none;
-        word-break: break-all;
-      }
-
       .entry-sub-url {
         margin: 0.6mm 0 1mm;
         font-size: 6.45pt;
-        font-weight: 600;
+        font-weight: 400;
         color: var(--sage-deep);
       }
 
       .entry-sub-url a {
         color: var(--sage-deep);
         text-decoration: none;
+        font-weight: 400;
       }
 
       .bullets {
         margin: 0;
         padding-left: 3.8mm;
         font-size: 6.85pt;
+        font-weight: 400;
         line-height: 1.34;
         color: var(--ink-soft);
       }
@@ -344,20 +326,17 @@
         margin-bottom: 0.65mm;
       }
 
-      .bullets li strong {
-        font-weight: 700;
-        color: var(--ink);
-      }
-
       .bullets a {
         color: var(--sage-deep);
-        font-weight: 700;
-        text-decoration: none;
+        font-weight: 400;
+        text-decoration: underline;
+        text-underline-offset: 2px;
       }
 
       .edu-item {
         margin-bottom: 1.7mm;
         font-size: 7.1pt;
+        font-weight: 400;
         line-height: 1.34;
         color: var(--ink-soft);
       }
@@ -411,7 +390,7 @@
             <span class="icon-circle" aria-hidden="true">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             </span>
-            <span><strong>Bengaluru</strong>, Karnataka, India</span>
+            <span>Bengaluru, Karnataka, India</span>
           </div>
 
           <div class="contact-item">
@@ -453,13 +432,13 @@
         <div class="side-section">
           <h2 class="side-heading">Skills</h2>
           <ul class="side-list">
-            <li><strong>Python</strong> (CLI apps, Pillow, qrcode, Turtle graphics, venv)</li>
-            <li><strong>HTML, CSS &amp; JS</strong> (responsive UI, single-file LLM web tools)</li>
-            <li><strong>Shell / Bash</strong> (CLI pipes, permissions, arithmetic converters)</li>
-            <li><strong>Go</strong> (learning via Exercism &amp; S250 PRs)</li>
-            <li><strong>Git &amp; GitHub</strong> (branching, forks, pull requests, Pages Actions)</li>
-            <li><strong>AI &amp; LLM Concepts</strong> (tokenization, 3D embeddings, Groq API)</li>
-            <li><strong>Web &amp; Deployment</strong> (React/Vite, Plotly 3D, Firebase Hosting)</li>
+            <li>Python (CLI apps, Pillow, qrcode, Turtle graphics, venv)</li>
+            <li>HTML, CSS &amp; JS (responsive UI, single-file LLM web tools)</li>
+            <li>Shell / Bash (CLI pipes, permissions, arithmetic converters)</li>
+            <li>Go (learning via Exercism &amp; S250 PRs)</li>
+            <li>Git &amp; GitHub (branching, forks, pull requests, Pages Actions)</li>
+            <li>AI &amp; LLM Concepts (tokenization, 3D embeddings, Groq API)</li>
+            <li>Web &amp; Deployment (React/Vite, Plotly 3D, Firebase Hosting)</li>
           </ul>
         </div>
 
@@ -492,7 +471,7 @@
           <h1 class="name">Ayush<br />Raj</h1>
           <p class="hero-role">B.Tech CS (AI &amp; ML) · Software &amp; LLM Builder</p>
           <p class="hero-bio">
-            First-year <strong>Computer Science student</strong> specializing in <strong>Artificial Intelligence &amp; Machine Learning</strong> at <strong>Newton School of Technology</strong>, Bengaluru. Learning from first principles and shipping <strong>public, verifiable projects</strong> spanning civic web apps, interactive <strong>LLM developer tools</strong>, Python/Bash utilities, and <strong>open-source Go pull requests</strong>. <strong>ETHGlobal Mumbai 2026</strong> participant.
+            First-year Computer Science student specializing in Artificial Intelligence &amp; Machine Learning at Newton School of Technology, Bengaluru. Learning from first principles and shipping public, verifiable projects spanning civic web apps, interactive LLM developer tools, Python/Bash utilities, and open-source Go pull requests. ETHGlobal Mumbai 2026 participant.
           </p>
         </header>
 
@@ -508,8 +487,8 @@
                 <a href="https://saathi-8b9bc.web.app/" target="_blank" rel="noreferrer">https://saathi-8b9bc.web.app/</a>
               </p>
               <ul class="bullets">
-                <li><strong>Civic reporting workflow</strong> built to simplify raising community issues including <strong>roads, streetlights, sanitation, and local infrastructure</strong>.</li>
-                <li>Deployed live on <strong>Firebase Hosting</strong> with <strong>Next.js App Router</strong> architecture for fast, readable web access.</li>
+                <li>Civic reporting workflow built to simplify raising community issues including roads, streetlights, sanitation, and local infrastructure.</li>
+                <li>Deployed live on Firebase Hosting with Next.js App Router architecture for fast, readable web access.</li>
               </ul>
             </div>
 
@@ -521,8 +500,8 @@
                 <a href="https://ethglobal.com/showcase/newtons-lobby-d1rc8" target="_blank" rel="noreferrer">https://ethglobal.com/showcase/newtons-lobby-d1rc8</a>
               </p>
               <ul class="bullets">
-                <li>Official <strong>ETHGlobal Mumbai</strong> hackathon submission exploring <strong>decentralized infrastructure</strong> bridging physical locations and the digital economy.</li>
-                <li>Verified by an official <strong>Certificate of Participation</strong> signed by <strong>Kartik Talwar</strong>, Co-founder, ETHGlobal.</li>
+                <li>Official ETHGlobal Mumbai hackathon submission exploring decentralized infrastructure bridging physical locations and the digital economy.</li>
+                <li>Verified by an official Certificate of Participation signed by Kartik Talwar, Co-founder, ETHGlobal.</li>
               </ul>
             </div>
 
@@ -535,8 +514,8 @@
                 <a href="https://github.com/ayush882244-crypto/llm-pipeline-explorer" target="_blank" rel="noreferrer">github.com/ayush882244-crypto/llm-pipeline-explorer</a>
               </p>
               <ul class="bullets">
-                <li>Built a standalone single-file visualizer covering <strong>Tokenizer (Part 1)</strong> and <strong>Plotly 3D Embeddings (Part 2)</strong> with a <strong>Closest Pairs</strong> semantic view.</li>
-                <li>Runs <strong>100% client-side</strong> with zero backend setup; published separately with <strong>PR #1</strong> on GitHub.</li>
+                <li>Built a standalone single-file visualizer covering Tokenizer (Part 1) and Plotly 3D Embeddings (Part 2) with a Closest Pairs semantic view.</li>
+                <li>Runs 100% client-side with zero backend setup; published separately with PR #1 on GitHub.</li>
               </ul>
             </div>
 
@@ -549,8 +528,8 @@
                 <a href="https://github.com/ayush882244-crypto/llm-playground" target="_blank" rel="noreferrer">github.com/ayush882244-crypto/llm-playground</a>
               </p>
               <ul class="bullets">
-                <li>Three-column dark-theme workbench supporting <strong>Groq-hosted models</strong> (<strong>openai/gpt-oss-120b</strong>, <strong>20b</strong>), <strong>Prompt Analysis</strong>, <strong>Speed</strong>, and <strong>Token Usage</strong> panels.</li>
-                <li>Uses browser-only <strong>sessionStorage</strong> for API keys and exports sanitized <strong>curl &amp; Python</strong> snippets; published with <strong>PR #1</strong> on GitHub.</li>
+                <li>Three-column dark-theme workbench supporting Groq-hosted models (openai/gpt-oss-120b, 20b), Prompt Analysis, Speed, and Token Usage panels.</li>
+                <li>Uses browser-only sessionStorage for API keys and exports sanitized curl &amp; Python snippets; published with PR #1 on GitHub.</li>
               </ul>
             </div>
 
@@ -562,8 +541,8 @@
                 <a href="https://github.com/ayush882244-crypto/digital-detective-8092" target="_blank" rel="noreferrer">https://github.com/ayush882244-crypto/digital-detective-8092</a>
               </p>
               <ul class="bullets">
-                <li>Completed <strong>9/9 missions</strong> covering IPOS, CLI pipes, OS processes &amp; permissions, compilers vs. interpreters, Git workflows, and networking.</li>
-                <li>Engineered <strong>regex-validated Bash &amp; Python</strong> decimal-to-binary/hex converters (<strong>number_converter.sh / .py</strong>).</li>
+                <li>Completed 9/9 missions covering IPOS, CLI pipes, OS processes &amp; permissions, compilers vs. interpreters, Git workflows, and networking.</li>
+                <li>Engineered regex-validated Bash &amp; Python decimal-to-binary/hex converters (number_converter.sh / .py).</li>
               </ul>
             </div>
 
@@ -575,7 +554,7 @@
                 <a href="https://github.com/ayush882244-crypto/Ayush-8092" target="_blank" rel="noreferrer">https://github.com/ayush882244-crypto/Ayush-8092</a>
               </p>
               <ul class="bullets">
-                <li>Composable scripts using <strong>Pillow, qrcode &amp; Turtle</strong> with a unified <strong>run_all.py</strong> runner, script-relative outputs, and documented macOS <strong>venv</strong> setup.</li>
+                <li>Composable scripts using Pillow, qrcode &amp; Turtle with a unified run_all.py runner, script-relative outputs, and documented macOS venv setup.</li>
               </ul>
             </div>
           </section>
@@ -590,12 +569,12 @@
                 Repo: <a href="https://github.com/ayush882244-crypto/S_and_AI_project_1" target="_blank" rel="noreferrer">https://github.com/ayush882244-crypto/S_and_AI_project_1</a>
               </p>
               <ul class="bullets">
-                <li><a href="https://github.com/nst-org/exercism-go/pull/38" target="_blank" rel="noreferrer">PR #38</a> (<strong>F1-0069</strong>): Anagram frequency-counter explanation (<strong>+34 / −0</strong>).</li>
-                <li><a href="https://github.com/nst-org/exercism-go/pull/35" target="_blank" rel="noreferrer">PR #35</a> (<strong>F2-0069</strong>): Verification task documentation (<strong>+55 / −0</strong>).</li>
-                <li><a href="https://github.com/nst-org/exercism-go/pull/37" target="_blank" rel="noreferrer">PR #37</a> (<strong>F3-0069</strong>): Zero-input edge-case note (<strong>+36 / −0</strong>).</li>
-                <li><a href="https://github.com/nst-org/exercism-go/pull/40" target="_blank" rel="noreferrer">PR #40</a> (<strong>F4-0069</strong>): Fixed <strong>Go slice examples</strong> in concepts/slices/about.md (<strong>+54 / −4</strong>).</li>
-                <li><a href="https://github.com/nst-org/exercism-go/pull/41" target="_blank" rel="noreferrer">PR #41</a> (<strong>F5-0069</strong>): Improved <strong>Diamond test description</strong> in cases_test.go (<strong>+29 / −1</strong>).</li>
-                <li>Other public repos &amp; forks: <strong>number-guessing-game</strong>, <strong>workbook</strong> (DevForge 10 PR Journey), <strong>vibe-engineering</strong>, and <strong>dev-sena</strong>.</li>
+                <li><a href="https://github.com/nst-org/exercism-go/pull/38" target="_blank" rel="noreferrer">PR #38</a> (F1-0069): Anagram frequency-counter explanation (+34 / −0).</li>
+                <li><a href="https://github.com/nst-org/exercism-go/pull/35" target="_blank" rel="noreferrer">PR #35</a> (F2-0069): Verification task documentation (+55 / −0).</li>
+                <li><a href="https://github.com/nst-org/exercism-go/pull/37" target="_blank" rel="noreferrer">PR #37</a> (F3-0069): Zero-input edge-case note (+36 / −0).</li>
+                <li><a href="https://github.com/nst-org/exercism-go/pull/40" target="_blank" rel="noreferrer">PR #40</a> (F4-0069): Fixed Go slice examples in concepts/slices/about.md (+54 / −4).</li>
+                <li><a href="https://github.com/nst-org/exercism-go/pull/41" target="_blank" rel="noreferrer">PR #41</a> (F5-0069): Improved Diamond test description in cases_test.go (+29 / −1).</li>
+                <li>Other public repos &amp; forks: number-guessing-game, workbook (DevForge 10 PR Journey), vibe-engineering, and dev-sena.</li>
               </ul>
             </div>
           </section>
@@ -604,11 +583,11 @@
             <h2 class="pill-heading">Education</h2>
             <div class="edu-item">
               <strong>B.Tech, Computer Science (AI &amp; ML Specialization)</strong><br />
-              Newton School of Technology, Bengaluru · <strong>1st Year</strong>
+              Newton School of Technology, Bengaluru · 1st Year
             </div>
             <div class="edu-item">
               <strong>ETHGlobal Mumbai — Certificate of Participation</strong><br />
-              Official 3-day hackathon (Nov 5–7, 2026) · Submitted <strong>Newton&apos;s Lobby</strong>
+              Official 3-day hackathon (Nov 5–7, 2026) · Submitted Newton&apos;s Lobby
             </div>
           </section>
         </div>
