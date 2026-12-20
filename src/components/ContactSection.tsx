@@ -122,6 +122,19 @@ export function ContactSection() {
               <ArrowUpRight size={24} />
             </a>
 
+            <a
+              href={PROFILE.resumePdfUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="contact-channel"
+            >
+              <div className="contact-channel-left">
+                <span>1-Page PDF · 2026</span>
+                <strong>Resume PDF</strong>
+              </div>
+              <ArrowUpRight size={24} />
+            </a>
+
             <a href={PROFILE.phoneHref} className="contact-channel">
               <div className="contact-channel-left">
                 <span>Direct Line</span>

@@ -95,6 +95,8 @@ export const PROFILE = {
   ethglobalCertPath: `${import.meta.env.BASE_URL}assets/ethglobal-mumbai-2026.jpg`,
   llmPipelineUrl: `${import.meta.env.BASE_URL}demos/llm-pipeline/`,
   llmPlaygroundUrl: `${import.meta.env.BASE_URL}demos/llm-playground/`,
+  resumePageUrl: `${import.meta.env.BASE_URL}resume/`,
+  resumePdfUrl: `${import.meta.env.BASE_URL}resume/Ayush_Raj_Resume.pdf`,
   portraitPath: `${import.meta.env.BASE_URL}assets/ayush-portrait.jpg`,
   shortBio:
     'First-year Computer Science student specializing in AI & Machine Learning at Newton School of Technology, Bengaluru. Learning from first principles, shipping honest code in public, and exploring how software, AI, and thoughtful design solve real problems.',
@@ -219,6 +221,8 @@ export const FEATURED_PROJECTS: ProjectCase[] = [
     stack: ['HTML / CSS / JS', 'Plotly 3D', 'Tokenization', 'Embeddings'],
     links: [
       { label: 'Launch Live Demo', url: `${import.meta.env.BASE_URL}demos/llm-pipeline/`, kind: 'live' },
+      { label: 'GitHub Repo', url: 'https://github.com/ayush882244-crypto/llm-pipeline-explorer', kind: 'github' },
+      { label: 'PR #1', url: 'https://github.com/ayush882244-crypto/llm-pipeline-explorer/pull/1', kind: 'github' },
     ],
     featured: true,
     layoutVariant: 'compact-card',
@@ -248,6 +252,8 @@ export const FEATURED_PROJECTS: ProjectCase[] = [
     stack: ['HTML / CSS / JS', 'Groq API', 'Prompt Engineering', 'Token Metrics', 'Python / curl'],
     links: [
       { label: 'Launch Live Demo', url: `${import.meta.env.BASE_URL}demos/llm-playground/`, kind: 'live' },
+      { label: 'GitHub Repo', url: 'https://github.com/ayush882244-crypto/llm-playground', kind: 'github' },
+      { label: 'PR #1', url: 'https://github.com/ayush882244-crypto/llm-playground/pull/1', kind: 'github' },
     ],
     featured: true,
     layoutVariant: 'compact-card',
@@ -338,6 +344,7 @@ export const FEATURED_PROJECTS: ProjectCase[] = [
     ],
     stack: ['Go', 'Git & GitHub PRs', 'Technical Writing', 'Test Cases', 'Open Source'],
     links: [
+      { label: 'S_and_AI_project_1 Repo', url: 'https://github.com/ayush882244-crypto/S_and_AI_project_1', kind: 'github' },
       { label: 'PR #38 (F1)', url: 'https://github.com/nst-org/exercism-go/pull/38', kind: 'github' },
       { label: 'PR #35 (F2)', url: 'https://github.com/nst-org/exercism-go/pull/35', kind: 'github' },
       { label: 'PR #37 (F3)', url: 'https://github.com/nst-org/exercism-go/pull/37', kind: 'github' },

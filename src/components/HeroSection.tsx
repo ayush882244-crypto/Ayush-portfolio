@@ -57,6 +57,9 @@ export function HeroSection({ istClock }: HeroSectionProps) {
           <a href="#about" className="hero-top-link">About</a>
           <a href="#lab" className="hero-top-link">Lab</a>
           <a href="#contact" className="hero-top-link">Contact</a>
+          <a href={PROFILE.resumePdfUrl} target="_blank" rel="noreferrer" className="hero-top-link" style={{ color: 'var(--cobalt)' }}>
+            Resume ↗
+          </a>
         </nav>
       </div>
 
