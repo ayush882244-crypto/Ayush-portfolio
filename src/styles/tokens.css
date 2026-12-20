@@ -1,0 +1,39 @@
+:root {
+  /* Core Palette — Swiss International + Neo-Brutalist Editorial */
+  --bg-ivory: #f4efe6;
+  --bg-paper: #faf8f3;
+  --bg-sand: #eae2d3;
+  --ink: #111110;
+  --ink-soft: #3c3b37;
+  --ink-muted: #5d5b55;
+  --cobalt: #143bff;
+  --cobalt-deep: #0b26b3;
+  --vermilion: #e84a27;
+  --vermilion-deep: #c33516;
+  --rule: #181816;
+  --rule-soft: rgba(17, 17, 16, 0.16);
+  --rule-light: rgba(244, 239, 230, 0.18);
+
+  /* Typography */
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Structural Rhythm */
+  --rail-width: 68px;
+  --topbar-height: 58px;
+  --section-pad-y: clamp(4.5rem, 9vw, 8.5rem);
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+
+  /* Motion Curves (tactile, crisp deceleration) */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layers */
+  --z-base: 1;
+  --z-rail: 40;
+  --z-drawer: 70;
+  --z-menu: 90;
+  --z-grain: 100;
+}
