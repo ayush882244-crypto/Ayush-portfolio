@@ -1,0 +1,3048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Playground</title>
+
+  <style>
+    /* WHAT THIS DOES: Theme color variables and typography tokens (dark theme + one warm accent) */
+    :root {
+      --bg-app: #0f1115;
+      --bg-panel: #161920;
+      --bg-elevated: #1e222b;
+      --bg-input: #111318;
+      --border: #2a303c;
+      --border-strong: #3a4252;
+      --text-main: #edf0f7;
+      --text-muted: #98a2b3;
+      --text-dim: #667085;
+      --accent: #f55036;
+      --accent-hover: #ff644c;
+      --accent-soft: rgba(245, 80, 54, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    /* WHAT THIS DOES: Base page reset and dark background layout */
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* WHAT THIS DOES: Overall app shell with fixed top bar and three-column workspace */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* WHAT THIS DOES: Top navigation bar with title, model selector, View code button, and live badge */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .live-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .model-picker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .model-picker-wrap label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .model-status {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* WHAT THIS DOES: Main 3-column grid (280px parameters | chat | 340px insights) */
+    .workspace {
+      display: grid;
+      grid-template-columns: 280px 1fr 340px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .column {
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .params-col {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .chat-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      background: var(--bg-app);
+    }
+
+    .insights-col {
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* WHAT THIS DOES: Reusable form controls, inputs, buttons, and toggle switches */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .control-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select,
+    textarea {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    select {
+      min-width: 220px;
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .num-input {
+      width: 68px;
+      text-align: right;
+      padding: 4px 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .value-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-main);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px 8px;
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .toggle-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toggle-slider::before {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      left: 2px;
+      top: 2px;
+      background: var(--text-muted);
+      border-radius: 50%;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .toggle-switch input:checked + .toggle-slider {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(16px);
+      background: var(--accent);
+    }
+
+    .toggle-switch input:disabled + .toggle-slider {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .toggle-card.is-disabled .control-label {
+      color: var(--text-muted);
+    }
+
+    .toggle-card.is-disabled .control-note {
+      color: var(--amber);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #262b36;
+      border-color: #4a5568;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 12px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 2px 0;
+    }
+
+    /* WHAT THIS DOES: Center chat transcript area and prompt composer */
+    .chat-messages {
+      flex: 1;
+      min-height: 260px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-empty {
+      margin: auto;
+      text-align: center;
+      color: var(--text-dim);
+      max-width: 380px;
+      font-size: 13px;
+    }
+
+    .composer-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prompt-textarea {
+      width: 100%;
+      min-height: 130px;
+      resize: vertical;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .shortcut-hint {
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    /* WHAT THIS DOES: Right column insight cards for prompt analysis, speed, and token usage */
+    .insight-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .insight-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .placeholder-note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin: 0;
+    }
+
+    /* WHAT THIS DOES: Prompt analysis shot badge, technique chips, and rule-by-rule Why list */
+    .analysis-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .shot-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid rgba(245, 80, 54, 0.35);
+    }
+
+    .shot-badge.zero {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border-color: var(--border-strong);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tech-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-dim);
+    }
+
+    .tech-chip.active {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .why-heading {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .why-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .why-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--text-dim);
+    }
+
+    .why-item.matched {
+      color: var(--text-main);
+    }
+
+    .why-icon {
+      flex-shrink: 0;
+      font-weight: 700;
+      width: 14px;
+      text-align: center;
+    }
+
+    .why-item.matched .why-icon {
+      color: var(--green);
+    }
+
+    .why-item:not(.matched) .why-icon {
+      color: var(--text-dim);
+    }
+
+    .why-match-text {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 5px;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    /* WHAT THIS DOES: Chat message bubbles (user right, assistant left), meta line, stop badges, and error banners */
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .msg-row.user {
+      align-items: flex-end;
+    }
+
+    .msg-row.assistant {
+      align-items: flex-start;
+    }
+
+    .msg-bubble {
+      max-width: 84%;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .msg-row.user .msg-bubble {
+      background: rgba(245, 80, 54, 0.12);
+      border-color: rgba(245, 80, 54, 0.35);
+      white-space: pre-wrap;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    .msg-row.assistant .msg-bubble {
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    /* WHAT THIS DOES: Hand-written markdown typography, lists, inline code, and copyable fenced code blocks */
+    .md-content > :first-child {
+      margin-top: 0;
+    }
+
+    .md-content > :last-child {
+      margin-bottom: 0;
+    }
+
+    .md-content p {
+      margin: 0 0 8px;
+    }
+
+    .md-content h1,
+    .md-content h2,
+    .md-content h3,
+    .md-content h4 {
+      margin: 12px 0 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .md-content h1 { font-size: 16px; }
+    .md-content h2 { font-size: 15px; }
+
+    .md-content ul,
+    .md-content ol {
+      margin: 4px 0 8px;
+      padding-left: 20px;
+    }
+
+    .md-content li {
+      margin: 2px 0;
+    }
+
+    .md-content code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+
+    .md-code-wrap {
+      margin: 8px 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-input);
+    }
+
+    .md-code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 10px;
+      background: #171a22;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .md-code-wrap pre {
+      margin: 0;
+      padding: 10px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .md-code-wrap pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    .copy-code-btn {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-code-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* WHAT THIS DOES: Collapsible Request sent JSON panel and Stop button styling */
+    .request-details {
+      margin-top: 4px;
+      max-width: 84%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .request-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .request-details pre {
+      margin: 8px 0 4px;
+      padding: 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-main);
+    }
+
+    .btn-stop {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-stop:hover:not(:disabled) {
+      background: #dc2626;
+      border-color: #dc2626;
+    }
+
+    /* WHAT THIS DOES: Collapsible Thinking panel, web search status indicator, source cards, and citation links */
+    .thinking-details {
+      max-width: 84%;
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      margin-bottom: 2px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .thinking-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-main);
+      user-select: none;
+    }
+
+    .thinking-body {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      max-height: 200px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .search-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 80, 54, 0.35);
+      color: var(--accent-hover);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .sources-wrap {
+      max-width: 84%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .sources-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .source-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 6px;
+    }
+
+    .source-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 11.5px;
+      transition: border-color 0.15s ease;
+    }
+
+    .source-card:hover {
+      border-color: var(--accent);
+    }
+
+    .source-card-title {
+      font-weight: 600;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .source-card-url {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-dim);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .citation-link {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 80, 54, 0.35);
+      border-radius: 4px;
+      padding: 0 4px;
+      margin: 0 1px;
+      text-decoration: none;
+    }
+
+    .citation-link:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .md-content a:not(.citation-link) {
+      color: var(--accent-hover);
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .stop-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-muted);
+    }
+
+    .stop-badge.ok {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .stop-badge.warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .error-banner {
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: #fecaca;
+      font-size: 13px;
+    }
+
+    .error-raw {
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      word-break: break-word;
+    }
+
+    /* WHAT THIS DOES: Copy reply button and amber low-quota warning state */
+    .copy-reply-btn {
+      margin-left: auto;
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-reply-btn:hover {
+      color: var(--text-main);
+      border-color: var(--accent);
+    }
+
+    .stat-box.is-amber {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: var(--amber-soft);
+    }
+
+    .stat-value.is-amber {
+      color: var(--amber);
+    }
+
+    /* WHAT THIS DOES: View code modal overlay showing curl and Python snippets */
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(8, 10, 14, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 760px;
+      max-height: 88vh;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .code-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .code-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .code-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .code-block-pre {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    /* WHAT THIS DOES: Stack the three columns cleanly on viewports narrower than 1100px */
+    @media (max-width: 1100px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .params-col {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .chat-messages {
+        min-height: 340px;
+      }
+
+      .insights-col {
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 10px 14px;
+      }
+
+      .model-picker-wrap {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+
+      select {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .msg-bubble,
+      .thinking-details,
+      .request-details,
+      .sources-wrap {
+        max-width: 96%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- WHAT THIS DOES: Main application wrapper -->
+  <div class="app-shell">
+
+    <!-- WHAT THIS DOES: Top bar with app title, live badge, model selector, and View code button -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="app-title">
+          <span class="title-dot" aria-hidden="true"></span>
+          LLM Playground
+        </h1>
+        <span class="live-badge" title="Requests go directly from your browser to api.groq.com">
+          <span class="live-badge-dot" aria-hidden="true"></span>
+          LIVE real API calls
+        </span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="model-picker-wrap">
+          <label for="modelSelect">Model</label>
+          <select id="modelSelect"></select>
+          <span id="modelStatus" class="model-status">Using fallback list</span>
+        </div>
+        <button id="viewCodeBtn" class="btn btn-sm" type="button">View code</button>
+      </div>
+    </header>
+
+    <!-- WHAT THIS DOES: Three-column layout (Parameters | Chat | Insights) -->
+    <main class="workspace">
+
+      <!-- WHAT THIS DOES: Left column holding API key, sampling controls, toggles, and reset button -->
+      <aside class="column params-col" aria-label="Model parameters">
+
+        <!-- WHAT THIS DOES: Runtime API key input with optional tab-only sessionStorage persistence -->
+        <div class="control-group">
+          <div class="control-header">
+            <label class="control-label" for="apiKeyInput">Groq API Key</label>
+            <button id="clearKeyBtn" class="btn btn-sm" type="button">Clear key</button>
+          </div>
+          <input
+            id="apiKeyInput"
+            type="password"
+            placeholder="gsk_..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <label class="checkbox-row">
+            <input id="rememberKeyCheckbox" type="checkbox" />
+            <span>Remember key in this tab</span>
+          </label>
+          <p class="control-note">
+            Sent straight to <code>api.groq.com</code> from your browser. Never saved on any server.
+          </p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- WHAT THIS DOES: Temperature slider (0 to 2, step 0.05) synced with a numeric input -->
+        <div class="control-group">
+          <div class="control-header">
+            <label class="control-label" for="tempSlider">Temperature</label>
+            <input
+              id="tempNumber"
+              class="num-input"
+              type="number"
+              min="0"
+              max="2"
+              step="0.05"
+              value="0.7"
+              aria-label="Temperature value"
+            />
+          </div>
+          <input
+            id="tempSlider"
+            type="range"
+            min="0"
+            max="2"
+            step="0.05"
+            value="0.7"
+          />
+          <p class="control-note">
+            Lower = more focused and deterministic. Higher = more varied and creative.
+          </p>
+        </div>
+
+        <!-- WHAT THIS DOES: Max output tokens slider (50 to 1000, step 50, default 300) -->
+        <div class="control-group">
+          <div class="control-header">
+            <label class="control-label" for="maxTokensSlider">Max tokens</label>
+            <span id="maxTokensValue" class="value-pill">300</span>
+          </div>
+          <input
+            id="maxTokensSlider"
+            type="range"
+            min="50"
+            max="1000"
+            step="50"
+            value="300"
+          />
+          <p class="control-note">
+            On reasoning models, this budget includes thinking tokens as well as the visible answer.
+          </p>
+        </div>
+
+        <!-- WHAT THIS DOES: Optional comma-separated stop sequences input -->
+        <div class="control-group">
+          <label class="control-label" for="stopInput">Stop sequences</label>
+          <input
+            id="stopInput"
+            type="text"
+            placeholder="e.g. END, ###"
+            autocomplete="off"
+          />
+          <p class="control-note">
+            Comma-separated. Only sent in the API request when non-empty.
+          </p>
+        </div>
+
+        <!-- WHAT THIS DOES: Web search toggle (off by default) with cost/latency note -->
+        <div id="webSearchCard" class="toggle-card">
+          <div class="row-between">
+            <label class="control-label" for="webSearchToggle">Web search</label>
+            <label class="toggle-switch">
+              <input id="webSearchToggle" type="checkbox" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <p id="webSearchNote" class="control-note">
+            Off by default. Uses built-in browser search (adds extra tool tokens and latency).
+          </p>
+        </div>
+
+        <!-- WHAT THIS DOES: Reasoning toggle (off by default) with token budget/cost note -->
+        <div id="reasoningCard" class="toggle-card">
+          <div class="row-between">
+            <label class="control-label" for="reasoningToggle">Reasoning</label>
+            <label class="toggle-switch">
+              <input id="reasoningToggle" type="checkbox" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <p id="reasoningNote" class="control-note">
+            Off by default. Generates thinking tokens that count toward max tokens and billing.
+          </p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- WHAT THIS DOES: Reset conversation button -->
+        <button id="resetChatBtn" class="btn" type="button">Reset conversation</button>
+      </aside>
+
+      <!-- WHAT THIS DOES: Center column holding the chat history and pre-filled monospace prompt box -->
+      <section class="column chat-col" aria-label="Chat workspace">
+        <div id="chatMessages" class="chat-messages">
+          <div class="chat-empty">
+            Paste your Groq API key on the left, review the pre-filled few-shot prompt below, and click <strong>Submit</strong>.
+          </div>
+        </div>
+
+        <div class="composer-card">
+          <textarea
+            id="promptInput"
+            class="prompt-textarea"
+            aria-label="Prompt input"
+            spellcheck="false"
+          >Classify the sentiment of each product review as Positive, Negative, or Neutral.
+
+Input: "The battery lasts all day and charges super fast."
+Output: Positive
+
+Input: "The screen flickered out of the box and support never replied."
+Output: Negative
+
+Input: "Delivery arrived on Tuesday in a standard brown box."
+Output:</textarea>
+          <div class="composer-footer">
+            <span id="composerHint" class="shortcut-hint">Ctrl+Enter or Cmd+Enter to submit · Escape to stop streaming</span>
+            <button id="submitBtn" class="btn btn-primary" type="button">Submit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHAT THIS DOES: Right column holding Prompt Analysis, Speed, and Token Usage panels -->
+      <aside class="column insights-col" aria-label="Insight panels">
+
+        <!-- WHAT THIS DOES: Card 1 - Rule-based prompt engineering analyzer -->
+        <section class="insight-card">
+          <div class="analysis-header">
+            <h2 class="insight-title">Prompt analysis</h2>
+            <span id="shotBadge" class="shot-badge zero">ZERO-SHOT</span>
+          </div>
+          <div id="techniqueChips" class="chip-row" aria-label="Detected prompting techniques"></div>
+          <div class="why-heading">Why (every rule checked)</div>
+          <ul id="whyList" class="why-list"></ul>
+        </section>
+
+        <!-- WHAT THIS DOES: Card 2 - Response latency and throughput metrics -->
+        <section class="insight-card">
+          <h2 class="insight-title">Speed</h2>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-label">Time to first token</div>
+              <div id="statTtft" class="stat-value">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Total time</div>
+              <div id="statTotalTime" class="stat-value">—</div>
+            </div>
+            <div class="stat-box" style="grid-column: span 2;">
+              <div class="stat-label">Tokens / sec</div>
+              <div id="statTps" class="stat-value">—</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WHAT THIS DOES: Card 3 - Token usage breakdown and rate-limit remaining row -->
+        <section class="insight-card">
+          <h2 class="insight-title">Token usage</h2>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-label">Input</div>
+              <div id="statInputTokens" class="stat-value">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Reasoning</div>
+              <div id="statReasoningTokens" class="stat-value">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Output</div>
+              <div id="statOutputTokens" class="stat-value">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Total</div>
+              <div id="statTotalTokens" class="stat-value">—</div>
+            </div>
+            <div id="statTokensLeftBox" class="stat-box" style="grid-column: span 2;">
+              <div class="stat-label">Tokens left this minute</div>
+              <div id="statTokensLeft" class="stat-value">—</div>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+    </main>
+  </div>
+
+  <!-- WHAT THIS DOES: Modal dialog displaying curl and Python code for the current request -->
+  <div id="codeModalBackdrop" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="codeModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="codeModalTitle" class="modal-title">View code for current request</h2>
+        <button id="closeCodeModalBtn" class="btn btn-sm" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p class="control-note">
+          Your API key is never printed here—these snippets read <code>$GROQ_API_KEY</code> / <code>os.environ["GROQ_API_KEY"]</code> from your environment.
+        </p>
+
+        <div class="code-section">
+          <div class="code-section-header">
+            <span class="code-section-title">curl</span>
+            <button id="copyCurlBtn" class="btn btn-sm" type="button">Copy curl</button>
+          </div>
+          <pre class="code-block-pre"><code id="curlCodeBlock"></code></pre>
+        </div>
+
+        <div class="code-section">
+          <div class="code-section-header">
+            <span class="code-section-title">Python (OpenAI client + Groq base URL)</span>
+            <button id="copyPythonBtn" class="btn btn-sm" type="button">Copy Python</button>
+          </div>
+          <pre class="code-block-pre"><code id="pythonCodeBlock"></code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // WHAT THIS DOES: Groq API endpoints, fallback model list, and per-model capability map
+    const GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions";
+    const GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models";
+
+    const FALLBACK_MODELS = [
+      "llama-3.1-8b-instant",
+      "llama-3.3-70b-versatile",
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b",
+      "qwen/qwen3.8-27b"
+    ].sort(function (a, b) { return a.localeCompare(b); });
+
+    const MODEL_CAPABILITIES = {
+      "openai/gpt-oss-120b": { reasoning: "always", reasoningParamStyle: "gpt-oss", webSearch: true },
+      "openai/gpt-oss-20b": { reasoning: "always", reasoningParamStyle: "gpt-oss", webSearch: true },
+      "openai/gpt-oss-safeguard-20b": { reasoning: "always", reasoningParamStyle: "gpt-oss", webSearch: true },
+      "qwen/qwen3.8-27b": { reasoning: "optional", reasoningParamStyle: "qwen", webSearch: false },
+      "qwen/qwen3.6-27b": { reasoning: "optional", reasoningParamStyle: "qwen", webSearch: false },
+      "qwen/qwen3-32b": { reasoning: "optional", reasoningParamStyle: "qwen", webSearch: false },
+      "meta-models/muse-spark-open": { reasoning: "always", reasoningParamStyle: "parsed", webSearch: false },
+      "minimaxai/minimax-m2.7": { reasoning: "optional", reasoningParamStyle: "parsed", webSearch: false },
+      "llama-3.3-70b-versatile": { reasoning: "none", reasoningParamStyle: "none", webSearch: false },
+      "llama-3.1-8b-instant": { reasoning: "none", reasoningParamStyle: "none", webSearch: false }
+    };
+
+    const SESSION_KEY_NAME = "groq_playground_api_key";
+
+    // WHAT THIS DOES: References to DOM elements used across the playground
+    const el = {
+      modelSelect: document.getElementById("modelSelect"),
+      modelStatus: document.getElementById("modelStatus"),
+      viewCodeBtn: document.getElementById("viewCodeBtn"),
+      apiKeyInput: document.getElementById("apiKeyInput"),
+      rememberKeyCheckbox: document.getElementById("rememberKeyCheckbox"),
+      clearKeyBtn: document.getElementById("clearKeyBtn"),
+      tempSlider: document.getElementById("tempSlider"),
+      tempNumber: document.getElementById("tempNumber"),
+      maxTokensSlider: document.getElementById("maxTokensSlider"),
+      maxTokensValue: document.getElementById("maxTokensValue"),
+      stopInput: document.getElementById("stopInput"),
+      webSearchCard: document.getElementById("webSearchCard"),
+      webSearchToggle: document.getElementById("webSearchToggle"),
+      webSearchNote: document.getElementById("webSearchNote"),
+      reasoningCard: document.getElementById("reasoningCard"),
+      reasoningToggle: document.getElementById("reasoningToggle"),
+      reasoningNote: document.getElementById("reasoningNote"),
+      resetChatBtn: document.getElementById("resetChatBtn"),
+      chatMessages: document.getElementById("chatMessages"),
+      promptInput: document.getElementById("promptInput"),
+      composerHint: document.getElementById("composerHint"),
+      submitBtn: document.getElementById("submitBtn"),
+      shotBadge: document.getElementById("shotBadge"),
+      techniqueChips: document.getElementById("techniqueChips"),
+      whyList: document.getElementById("whyList"),
+      statTtft: document.getElementById("statTtft"),
+      statTotalTime: document.getElementById("statTotalTime"),
+      statTps: document.getElementById("statTps"),
+      statInputTokens: document.getElementById("statInputTokens"),
+      statReasoningTokens: document.getElementById("statReasoningTokens"),
+      statOutputTokens: document.getElementById("statOutputTokens"),
+      statTotalTokens: document.getElementById("statTotalTokens"),
+      statTokensLeftBox: document.getElementById("statTokensLeftBox"),
+      statTokensLeft: document.getElementById("statTokensLeft"),
+      codeModalBackdrop: document.getElementById("codeModalBackdrop"),
+      closeCodeModalBtn: document.getElementById("closeCodeModalBtn"),
+      curlCodeBlock: document.getElementById("curlCodeBlock"),
+      pythonCodeBlock: document.getElementById("pythonCodeBlock"),
+      copyCurlBtn: document.getElementById("copyCurlBtn"),
+      copyPythonBtn: document.getElementById("copyPythonBtn")
+    };
+
+    // WHAT THIS DOES: In-memory conversation and streaming request state
+    const state = {
+      messages: [],
+      isRequesting: false,
+      abortController: null
+    };
+
+    // WHAT THIS DOES: Safely escape HTML characters before inserting user text into the DOM
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // WHAT THIS DOES: Shorten matched text snippets so the Why list stays compact and readable
+    function truncateSnippet(text, maxLength) {
+      const clean = String(text).replace(/\s+/g, " ").trim();
+      if (clean.length <= maxLength) return clean;
+      return clean.slice(0, maxLength - 3) + "...";
+    }
+
+    // WHAT THIS DOES: Helper to count answered pairs between two line-start label regexes (e.g. Input/Output, Q/A)
+    function countLabelPairRule(text, startPattern, answerPattern) {
+      const lines = text.split(/\r?\n/);
+      const matches = [];
+      let stateRole = "idle"; // "idle" | "seenStart" | "seenAnswer"
+      let startSample = "";
+      let answerBuffer = [];
+
+      function finalizePair() {
+        const answerText = answerBuffer.join(" ").trim();
+        if (stateRole === "seenAnswer" && answerText.length > 0) {
+          matches.push(startSample + " -> " + answerText);
+        }
+        stateRole = "idle";
+        startSample = "";
+        answerBuffer = [];
+      }
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const startMatch = line.match(startPattern);
+        const answerMatch = line.match(answerPattern);
+
+        if (startMatch) {
+          finalizePair();
+          stateRole = "seenStart";
+          startSample = startMatch[0].trim();
+        } else if (answerMatch && stateRole !== "idle") {
+          stateRole = "seenAnswer";
+          if (answerMatch[1] && answerMatch[1].trim()) {
+            answerBuffer.push(answerMatch[1].trim());
+          }
+        } else if (stateRole === "seenAnswer") {
+          // Stop accumulating an answer once a blank line appears
+          if (line.trim() === "") {
+            finalizePair();
+          } else {
+            answerBuffer.push(line.trim());
+          }
+        }
+      }
+
+      finalizePair();
+      return {
+        count: matches.length,
+        matchText: matches.length > 0 ? matches[0] : ""
+      };
+    }
+
+    // WHAT THIS DOES: Rule 1 - Count answered Input:/Output: pairs (ignores trailing unanswered Input/Output)
+    function countInputOutputPairs(text) {
+      return countLabelPairRule(
+        text,
+        /^\s*input\s*:\s*(.*)$/i,
+        /^\s*output\s*:\s*(.*)$/i
+      );
+    }
+
+    // WHAT THIS DOES: Rule 2 - Count answered Q:/A: or Question:/Answer: pairs
+    function countQAPairs(text) {
+      return countLabelPairRule(
+        text,
+        /^\s*(?:q|question)\s*:\s*(.*)$/i,
+        /^\s*(?:a|answer)\s*:\s*(.*)$/i
+      );
+    }
+
+    // WHAT THIS DOES: Rule 3 - Count answered pairs using any other repeated Label1:/Label2: pattern
+    function countOtherRepeatedLabelPairs(text) {
+      const lines = text.split(/\r?\n/);
+      const ignored = new Set(["input", "output", "q", "a", "question", "answer", "http", "https"]);
+      const events = [];
+
+      // Collect lines that start with "SomeLabel:"
+      for (let i = 0; i < lines.length; i++) {
+        const match = lines[i].match(/^\s*([A-Za-z][A-Za-z0-9 _-]{0,22})\s*:\s*(.*)$/);
+        if (!match) continue;
+        const label = match[1].trim().toLowerCase();
+        if (ignored.has(label)) continue;
+        events.push({ label: label, rawLabel: match[1].trim(), rest: match[2].trim() });
+      }
+
+      // Count how often each label appears; a repeated-label pair needs the opening label at least twice
+      const labelCounts = {};
+      events.forEach(function (ev) {
+        labelCounts[ev.label] = (labelCounts[ev.label] || 0) + 1;
+      });
+
+      let bestCount = 0;
+      let bestSample = "";
+
+      for (let i = 0; i < events.length - 1; i++) {
+        const first = events[i];
+        const second = events[i + 1];
+        if (first.label === second.label) continue;
+        if ((labelCounts[first.label] || 0) < 2) continue;
+
+        let pairCount = 0;
+        let firstSample = "";
+        for (let j = 0; j < events.length - 1; j++) {
+          if (
+            events[j].label === first.label &&
+            events[j + 1].label === second.label &&
+            events[j + 1].rest.length > 0
+          ) {
+            pairCount++;
+            if (!firstSample) {
+              firstSample = events[j].rawLabel + ": " + events[j].rest + " / " + events[j + 1].rawLabel + ": " + events[j + 1].rest;
+            }
+          }
+        }
+
+        if (pairCount > bestCount) {
+          bestCount = pairCount;
+          bestSample = firstSample;
+        }
+      }
+
+      return { count: bestCount, matchText: bestSample };
+    }
+
+    // WHAT THIS DOES: Rule 4 - Count answered lines using arrow notation (->, =>, or →)
+    function countArrowPairs(text) {
+      const lines = text.split(/\r?\n/);
+      const matches = [];
+      const arrowRegex = /^\s*(.+?)\s*(?:->|=>|→)\s*(.+?)\s*$/;
+
+      for (let i = 0; i < lines.length; i++) {
+        const m = lines[i].match(arrowRegex);
+        if (m && m[1].trim().length > 0 && m[2].trim().length > 0) {
+          matches.push(m[0].trim());
+        }
+      }
+
+      return {
+        count: matches.length,
+        matchText: matches.length > 0 ? matches[0] : ""
+      };
+    }
+
+    // WHAT THIS DOES: Rule 5 - Count answered quoted input/output pairs on a line (e.g. "cold" -> "hot" or "cold": "hot")
+    function countQuotedPairs(text) {
+      const lines = text.split(/\r?\n/);
+      const matches = [];
+      const quotedPairRegex = /^\s*"([^"\n]+)"\s*(?:[:=\-–—|]+|\s+)\s*"([^"\n]+)"\s*$/;
+
+      for (let i = 0; i < lines.length; i++) {
+        const m = lines[i].match(quotedPairRegex);
+        if (m) {
+          matches.push(m[0].trim());
+        }
+      }
+
+      return {
+        count: matches.length,
+        matchText: matches.length > 0 ? matches[0] : ""
+      };
+    }
+
+    // WHAT THIS DOES: Rule 6 - Count answered blocks split by ### or --- separator lines
+    function countDelimiterBlocks(text) {
+      const hasSeparator = /^\s*(?:###|---)\s*$/m.test(text);
+      if (!hasSeparator) {
+        return { count: 0, matchText: "" };
+      }
+
+      const blocks = text
+        .split(/^\s*(?:###|---)\s*$/m)
+        .map(function (b) { return b.trim(); })
+        .filter(function (b) { return b.length > 0; });
+
+      if (blocks.length < 2) {
+        return { count: 0, matchText: "" };
+      }
+
+      // Check whether the final block is an unanswered prompt (ends with :, ?, arrow, or has a single line)
+      const lastBlock = blocks[blocks.length - 1];
+      const lastLooksUnanswered =
+        /(?::|\?|->|=>|→)\s*$/.test(lastBlock) || !/\r?\n/.test(lastBlock);
+
+      const candidateBlocks = lastLooksUnanswered ? blocks.slice(0, -1) : blocks.slice();
+
+      // Skip a leading instruction-only block (single line with no example separator) if 3+ blocks existed
+      const answeredBlocks = candidateBlocks.filter(function (block, index) {
+        if (index === 0 && blocks.length >= 3 && !/\r?\n/.test(block) && !/[:=\->→]/.test(block)) {
+          return false;
+        }
+        return true;
+      });
+
+      return {
+        count: answeredBlocks.length,
+        matchText: answeredBlocks.length > 0 ? answeredBlocks[0] : ""
+      };
+    }
+
+    // WHAT THIS DOES: Detect prompting techniques (Chain-of-Thought, Role prompting, Negative constraint, Format constraint)
+    function detectPromptTechniques(text) {
+      const rules = [
+        {
+          name: "Chain-of-Thought",
+          regex: /\b(?:step[\s-]+by[\s-]+step|think\s+(?:through|carefully)|let['’]?s\s+think|show\s+your\s+(?:work|reasoning)|explain\s+your\s+reasoning|chain[\s-]+of[\s-]+thought|break\s+it\s+down)\b/i
+        },
+        {
+          name: "Role prompting",
+          regex: /\b(?:you\s+are\s+(?:an?|the)\s+[a-z0-9 ,'-]{2,40}|act\s+as\s+(?:an?|the)\s+[a-z0-9 ,'-]{2,40}|pretend\s+to\s+be\s+[a-z0-9 ,'-]{2,40}|imagine\s+you\s+are\s+[a-z0-9 ,'-]{2,40}|role\s*:|persona\s*:)/i
+        },
+        {
+          name: "Negative constraint",
+          regex: /\b(?:do\s+not|don['’]?t|never|avoid|must\s+not|should\s+not|without|refrain\s+from|exclude|no\s+(?:jargon|markdown|preamble|explanation|explanations|extra\s+text|filler))\b/i
+        },
+        {
+          name: "Format constraint",
+          regex: /\b(?:json|markdown|bullet(?:ed)?\s+list|numbered\s+list|bullets|table|csv|yaml|xml|one\s+word|one\s+sentence|in\s+\d+\s+(?:words?|sentences?|bullets?)|(?:respond|reply|answer|output|return)\s+only\s+(?:with|in)|classify\b[\s\S]{0,60}\bas\b|format\s*:|schema)\b/i
+        }
+      ];
+
+      return rules.map(function (rule) {
+        const match = text.match(rule.regex);
+        return {
+          name: rule.name,
+          matched: Boolean(match),
+          matchText: match ? match[0] : ""
+        };
+      });
+    }
+
+    // WHAT THIS DOES: Run all prompt analysis rules and render the badge, chips, and Why list
+    function analyzePrompt(text) {
+      const exampleRules = [
+        { name: "Input / Output pairs", result: countInputOutputPairs(text) },
+        { name: "Q / A pairs", result: countQAPairs(text) },
+        { name: "Other repeated labels", result: countOtherRepeatedLabelPairs(text) },
+        { name: "Arrow pairs (->, =>, →)", result: countArrowPairs(text) },
+        { name: "Quoted pairs", result: countQuotedPairs(text) },
+        { name: "Blocks split by ### or ---", result: countDelimiterBlocks(text) }
+      ];
+
+      // Use the largest count from any rule, never the sum
+      let bestCount = 0;
+      exampleRules.forEach(function (rule) {
+        if (rule.result.count > bestCount) {
+          bestCount = rule.result.count;
+        }
+      });
+
+      if (bestCount === 0) {
+        el.shotBadge.textContent = "ZERO-SHOT";
+        el.shotBadge.className = "shot-badge zero";
+      } else if (bestCount === 1) {
+        el.shotBadge.textContent = "ONE-SHOT";
+        el.shotBadge.className = "shot-badge";
+      } else {
+        el.shotBadge.textContent = "FEW-SHOT (" + bestCount + ")";
+        el.shotBadge.className = "shot-badge";
+      }
+
+      // Render technique chips
+      const techniques = detectPromptTechniques(text);
+      el.techniqueChips.innerHTML = techniques
+        .map(function (tech) {
+          return (
+            '<span class="tech-chip ' +
+            (tech.matched ? "active" : "") +
+            '">' +
+            escapeHtml(tech.name) +
+            "</span>"
+          );
+        })
+        .join("");
+
+      // Build the Why list with every example rule and every technique rule
+      const whyRows = [];
+
+      exampleRules.forEach(function (rule) {
+        const matched = rule.result.count > 0;
+        const detail = matched
+          ? rule.result.count + " found — " + truncateSnippet(rule.result.matchText, 70)
+          : "";
+        whyRows.push({
+          label: rule.name,
+          matched: matched,
+          detail: detail
+        });
+      });
+
+      techniques.forEach(function (tech) {
+        whyRows.push({
+          label: tech.name,
+          matched: tech.matched,
+          detail: tech.matched ? truncateSnippet(tech.matchText, 70) : ""
+        });
+      });
+
+      el.whyList.innerHTML = whyRows
+        .map(function (row) {
+          const icon = row.matched ? "✓" : "✗";
+          const snippetHtml = row.matched
+            ? '<span class="why-match-text">' + escapeHtml(row.detail) + "</span>"
+            : "";
+          return (
+            '<li class="why-item ' +
+            (row.matched ? "matched" : "") +
+            '">' +
+            '<span class="why-icon" aria-hidden="true">' + icon + "</span>" +
+            "<div><span>" + escapeHtml(row.label) + "</span>" + snippetHtml + "</div>" +
+            "</li>"
+          );
+        })
+        .join("");
+    }
+
+    // WHAT THIS DOES: Debounce prompt analysis so it runs 300 ms after typing stops
+    function initPromptAnalysis() {
+      let analysisTimer = null;
+      analyzePrompt(el.promptInput.value);
+
+      el.promptInput.addEventListener("input", function () {
+        clearTimeout(analysisTimer);
+        analysisTimer = setTimeout(function () {
+          analyzePrompt(el.promptInput.value);
+        }, 300);
+      });
+    }
+    // WHAT THIS DOES: Look up reasoning and web search capabilities for a model ID
+    function getModelCapabilities(modelId) {
+      if (MODEL_CAPABILITIES[modelId]) {
+        return MODEL_CAPABILITIES[modelId];
+      }
+      const id = String(modelId || "").toLowerCase();
+      if (id.startsWith("openai/gpt-oss")) {
+        return { reasoning: "always", reasoningParamStyle: "gpt-oss", webSearch: true };
+      }
+      if (id.startsWith("qwen/qwen3")) {
+        return { reasoning: "optional", reasoningParamStyle: "qwen", webSearch: false };
+      }
+      if (id.includes("deepseek-r1")) {
+        return { reasoning: "always", reasoningParamStyle: "parsed", webSearch: false };
+      }
+      if (id.startsWith("minimaxai/")) {
+        return { reasoning: "optional", reasoningParamStyle: "parsed", webSearch: false };
+      }
+      return { reasoning: "none", reasoningParamStyle: "none", webSearch: false };
+    }
+
+    // WHAT THIS DOES: Enable, disable, or lock the Reasoning and Web search toggles based on the selected model
+    function applyModelCapabilities() {
+      const modelId = el.modelSelect.value;
+      const cap = getModelCapabilities(modelId);
+
+      // Gate Reasoning toggle
+      if (cap.reasoning === "none") {
+        el.reasoningToggle.checked = false;
+        el.reasoningToggle.disabled = true;
+        el.reasoningCard.classList.add("is-disabled");
+        el.reasoningNote.textContent = "Disabled: " + modelId + " does not support reasoning.";
+      } else if (cap.reasoning === "always") {
+        el.reasoningToggle.checked = true;
+        el.reasoningToggle.disabled = true;
+        el.reasoningCard.classList.remove("is-disabled");
+        el.reasoningNote.textContent = "Always on: " + modelId + " always thinks before answering (counts toward max tokens).";
+      } else {
+        el.reasoningToggle.disabled = false;
+        el.reasoningCard.classList.remove("is-disabled");
+        el.reasoningNote.textContent = "Off by default. Generates thinking tokens that count toward max tokens and billing.";
+      }
+
+      // Gate Web search toggle
+      if (!cap.webSearch) {
+        el.webSearchToggle.checked = false;
+        el.webSearchToggle.disabled = true;
+        el.webSearchCard.classList.add("is-disabled");
+        el.webSearchNote.textContent = "Disabled: web search is only supported on GPT-OSS models.";
+      } else {
+        el.webSearchToggle.disabled = false;
+        el.webSearchCard.classList.remove("is-disabled");
+        el.webSearchNote.textContent = "Off by default. Uses built-in browser search (adds extra tool tokens and latency).";
+      }
+    }
+
+    // WHAT THIS DOES: Filter API model list to chat-capable models and sort alphabetically
+    function isChatCapableModel(modelObj) {
+      const id = String((modelObj && modelObj.id) || "").toLowerCase();
+      if (!id) return false;
+      if (id.includes("whisper") || id.includes("orpheus") || id.includes("tts") || id.includes("prompt-guard")) {
+        return false;
+      }
+      return true;
+    }
+
+    // WHAT THIS DOES: Populate the model dropdown from a given list of model IDs and update capability gates
+    function populateModelDropdown(modelIds, statusText, preferredDefault) {
+      const previousSelection = el.modelSelect.value;
+      el.modelSelect.innerHTML = "";
+
+      modelIds.forEach(function (id) {
+        const option = document.createElement("option");
+        option.value = id;
+        option.textContent = id;
+        el.modelSelect.appendChild(option);
+      });
+
+      if (previousSelection && modelIds.includes(previousSelection)) {
+        el.modelSelect.value = previousSelection;
+      } else if (preferredDefault && modelIds.includes(preferredDefault)) {
+        el.modelSelect.value = preferredDefault;
+      }
+      el.modelStatus.textContent = statusText;
+      applyModelCapabilities();
+    }
+
+    // WHAT THIS DOES: Load the live model list from Groq GET /models when an API key is entered
+    async function loadModelsFromApi(apiKey) {
+      const trimmed = (apiKey || "").trim();
+      if (!trimmed) {
+        populateModelDropdown(FALLBACK_MODELS, "Using fallback list", "openai/gpt-oss-20b");
+        return;
+      }
+
+      el.modelStatus.textContent = "Loading models...";
+
+      try {
+        const response = await fetch(GROQ_MODELS_URL, {
+          method: "GET",
+          headers: {
+            "Authorization": "Bearer " + trimmed,
+            "Content-Type": "application/json"
+          }
+        });
+
+        if (!response.ok) {
+          populateModelDropdown(FALLBACK_MODELS, "Using fallback list (API error " + response.status + ")", "openai/gpt-oss-20b");
+          return;
+        }
+
+        const payload = await response.json();
+        const rawList = Array.isArray(payload && payload.data) ? payload.data : [];
+        let modelIds = rawList
+          .filter(isChatCapableModel)
+          .map(function (m) { return m.id; })
+          .sort(function (a, b) { return a.localeCompare(b); });
+
+        if (modelIds.length === 0) {
+          modelIds = rawList
+            .map(function (m) { return m.id; })
+            .filter(Boolean)
+            .sort(function (a, b) { return a.localeCompare(b); });
+        }
+
+        if (modelIds.length > 0) {
+          populateModelDropdown(modelIds, modelIds.length + " models loaded", "openai/gpt-oss-20b");
+        } else {
+          populateModelDropdown(FALLBACK_MODELS, "Using fallback list", "openai/gpt-oss-20b");
+        }
+      } catch (_) {
+        populateModelDropdown(FALLBACK_MODELS, "Using fallback list (network error)", "openai/gpt-oss-20b");
+      }
+    }
+
+    // WHAT THIS DOES: Sync temperature slider and number box (clamped between 0 and 2)
+    function setTemperature(rawValue) {
+      let num = parseFloat(rawValue);
+      if (Number.isNaN(num)) num = 0.7;
+      num = Math.min(2, Math.max(0, num));
+      const rounded = Math.round(num * 100) / 100;
+      el.tempSlider.value = String(rounded);
+      el.tempNumber.value = String(rounded);
+    }
+
+    // WHAT THIS DOES: Restore API key from sessionStorage and trigger live model loading when a key is entered
+    function initApiKeyControls() {
+      let keyLoadTimer = null;
+      const savedKey = sessionStorage.getItem(SESSION_KEY_NAME);
+      if (savedKey) {
+        el.apiKeyInput.value = savedKey;
+        el.rememberKeyCheckbox.checked = true;
+        loadModelsFromApi(savedKey);
+      } else {
+        el.rememberKeyCheckbox.checked = false;
+      }
+
+      el.apiKeyInput.addEventListener("input", function () {
+        const val = el.apiKeyInput.value.trim();
+        if (el.rememberKeyCheckbox.checked) {
+          sessionStorage.setItem(SESSION_KEY_NAME, el.apiKeyInput.value);
+        }
+
+        clearTimeout(keyLoadTimer);
+        if (!val) {
+          populateModelDropdown(FALLBACK_MODELS, "Using fallback list", "openai/gpt-oss-20b");
+          return;
+        }
+        if (val.length >= 20) {
+          keyLoadTimer = setTimeout(function () {
+            loadModelsFromApi(val);
+          }, 400);
+        }
+      });
+
+      el.apiKeyInput.addEventListener("change", function () {
+        const val = el.apiKeyInput.value.trim();
+        if (val) {
+          loadModelsFromApi(val);
+        }
+      });
+
+      el.rememberKeyCheckbox.addEventListener("change", function () {
+        if (el.rememberKeyCheckbox.checked && el.apiKeyInput.value) {
+          sessionStorage.setItem(SESSION_KEY_NAME, el.apiKeyInput.value);
+        } else {
+          sessionStorage.removeItem(SESSION_KEY_NAME);
+        }
+      });
+
+      el.clearKeyBtn.addEventListener("click", function () {
+        el.apiKeyInput.value = "";
+        el.rememberKeyCheckbox.checked = false;
+        sessionStorage.removeItem(SESSION_KEY_NAME);
+        populateModelDropdown(FALLBACK_MODELS, "Using fallback list", "openai/gpt-oss-20b");
+        el.apiKeyInput.focus();
+      });
+    }
+
+    // WHAT THIS DOES: Reset the chat message list and insight metrics (cancelling any active stream)
+    function resetConversation() {
+      if (state.abortController) {
+        state.abortController.abort();
+      }
+      state.messages = [];
+      el.chatMessages.innerHTML =
+        '<div class="chat-empty">Conversation cleared. Edit the prompt below and click <strong>Submit</strong>.</div>';
+      el.statTtft.textContent = "—";
+      el.statTotalTime.textContent = "—";
+      el.statTps.textContent = "—";
+      el.statInputTokens.textContent = "—";
+      el.statReasoningTokens.textContent = "—";
+      el.statOutputTokens.textContent = "—";
+      el.statTotalTokens.textContent = "—";
+    }
+
+    // WHAT THIS DOES: Parse comma-separated stop sequences, returning null when empty
+    function parseStopSequences(rawText) {
+      const items = rawText
+        .split(",")
+        .map(function (s) { return s.trim(); })
+        .filter(function (s) { return s.length > 0; });
+      if (items.length === 0) return null;
+      return items.slice(0, 4);
+    }
+
+    // WHAT THIS DOES: Build the exact JSON body sent to Groq Chat Completions (never sending unsupported parameters)
+    function buildChatRequestBody(messages, streamEnabled) {
+      const modelId = el.modelSelect.value;
+      const cap = getModelCapabilities(modelId);
+
+      const body = {
+        model: modelId,
+        messages: messages,
+        temperature: parseFloat(el.tempSlider.value),
+        max_completion_tokens: parseInt(el.maxTokensSlider.value, 10),
+        stream: streamEnabled
+      };
+
+      if (streamEnabled) {
+        body.stream_options = { include_usage: true };
+      }
+
+      const stopList = parseStopSequences(el.stopInput.value);
+      if (stopList) {
+        body.stop = stopList;
+      }
+
+      // Add reasoning parameters only when supported by the selected model
+      if (cap.reasoning === "always") {
+        if (cap.reasoningParamStyle === "gpt-oss") {
+          body.include_reasoning = true;
+        } else if (cap.reasoningParamStyle === "parsed") {
+          body.reasoning_format = "parsed";
+        }
+      } else if (cap.reasoning === "optional") {
+        if (cap.reasoningParamStyle === "qwen") {
+          if (el.reasoningToggle.checked) {
+            body.reasoning_effort = "medium";
+            body.reasoning_format = "parsed";
+          } else {
+            body.reasoning_effort = "none";
+          }
+        } else if (cap.reasoningParamStyle === "parsed") {
+          body.reasoning_format = el.reasoningToggle.checked ? "parsed" : "hidden";
+        }
+      }
+
+      // Add built-in browser_search tool only when supported and toggled on
+      if (cap.webSearch && el.webSearchToggle.checked) {
+        body.tools = [{ type: "browser_search" }];
+      }
+
+      return body;
+    }
+
+    // WHAT THIS DOES: Format inline markdown (**bold**, `code`, links, and [1][2][3] source citations) on escaped text
+    function renderInlineMarkdown(escapedLine, sources) {
+      const inlineCodes = [];
+      let text = escapedLine.replace(/`([^`\n]+)`/g, function (_, code) {
+        const idx = inlineCodes.length;
+        inlineCodes.push("<code>" + code + "</code>");
+        return "%%INLINE_CODE_" + idx + "%%";
+      });
+
+      text = text.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+
+      // Convert safe markdown links [label](https://...)
+      text = text.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, function (_, label, url) {
+        return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
+      });
+
+      // Normalize Groq GPT-OSS bracket citations like 【2†L6-L10】 to [2]
+      text = text.replace(/【(\d+)(?:†[^】]*)?】/g, "[$1]");
+
+      // Turn [1], [2], [3] citation numbers into clickable source links when sources exist
+      if (sources && sources.length > 0) {
+        text = text.replace(/\[(\d+)\]/g, function (full, numStr) {
+          const num = parseInt(numStr, 10);
+          const source = sources[num - 1];
+          if (!source || !source.url) return full;
+          return (
+            '<a class="citation-link" href="' +
+            escapeHtml(source.url) +
+            '" target="_blank" rel="noopener noreferrer" title="' +
+            escapeHtml(source.title || source.url) +
+            '">[' +
+            num +
+            "]</a>"
+          );
+        });
+      }
+
+      text = text.replace(/%%INLINE_CODE_(\d+)%%/g, function (_, idx) {
+        return inlineCodes[Number(idx)];
+      });
+      return text;
+    }
+
+    // WHAT THIS DOES: Small hand-written markdown renderer (escapes all HTML first; supports code blocks, headings, lists, bold, inline code, citations)
+    function renderMarkdown(rawText, sources) {
+      const normalized = (rawText || "").replace(/\r\n/g, "\n");
+      const escaped = escapeHtml(normalized);
+      const codeBlocks = [];
+
+      // Extract fenced code blocks (including an unclosed fence while streaming)
+      let withPlaceholders = escaped.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, function (_, lang, code) {
+        const idx = codeBlocks.length;
+        codeBlocks.push({ lang: lang || "code", code: code.replace(/\n$/, "") });
+        return "\n%%CODE_BLOCK_" + idx + "%%\n";
+      });
+
+      // Handle an in-progress unclosed code fence during live streaming
+      withPlaceholders = withPlaceholders.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*)$/, function (_, lang, code) {
+        const idx = codeBlocks.length;
+        codeBlocks.push({ lang: lang || "code", code: code });
+        return "\n%%CODE_BLOCK_" + idx + "%%\n";
+      });
+
+      const lines = withPlaceholders.split("\n");
+      const htmlParts = [];
+      let listMode = null; // "ul" | "ol" | null
+
+      function closeList() {
+        if (listMode) {
+          htmlParts.push("</" + listMode + ">");
+          listMode = null;
+        }
+      }
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        const blockMatch = trimmed.match(/^%%CODE_BLOCK_(\d+)%%$/);
+        if (blockMatch) {
+          closeList();
+          htmlParts.push(trimmed);
+          continue;
+        }
+
+        if (trimmed === "") {
+          closeList();
+          continue;
+        }
+
+        const headingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+        if (headingMatch) {
+          closeList();
+          const level = headingMatch[1].length;
+          htmlParts.push("<h" + level + ">" + renderInlineMarkdown(headingMatch[2], sources) + "</h" + level + ">");
+          continue;
+        }
+
+        const ulMatch = trimmed.match(/^[-*]\s+(.+)$/);
+        if (ulMatch) {
+          if (listMode !== "ul") {
+            closeList();
+            listMode = "ul";
+            htmlParts.push("<ul>");
+          }
+          htmlParts.push("<li>" + renderInlineMarkdown(ulMatch[1], sources) + "</li>");
+          continue;
+        }
+
+        const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+        if (olMatch) {
+          if (listMode !== "ol") {
+            closeList();
+            listMode = "ol";
+            htmlParts.push("<ol>");
+          }
+          htmlParts.push("<li>" + renderInlineMarkdown(olMatch[1], sources) + "</li>");
+          continue;
+        }
+
+        closeList();
+        htmlParts.push("<p>" + renderInlineMarkdown(trimmed, sources) + "</p>");
+      }
+
+      closeList();
+
+      let outputHtml = htmlParts.join("\n");
+      outputHtml = outputHtml.replace(/%%CODE_BLOCK_(\d+)%%/g, function (_, idx) {
+        const block = codeBlocks[Number(idx)];
+        return (
+          '<div class="md-code-wrap">' +
+          '<div class="md-code-bar">' +
+          '<span class="md-code-lang">' + escapeHtml(block.lang) + "</span>" +
+          '<button class="copy-code-btn" type="button">Copy</button>' +
+          "</div>" +
+          "<pre><code>" + block.code + "</code></pre>" +
+          "</div>"
+        );
+      });
+
+      return outputHtml;
+    }
+
+    // WHAT THIS DOES: Map finish_reason to a clear stop-reason badge (noting if thinking used the entire budget)
+    function formatStopReasonBadge(finishReason, maxTokens, assistantText, reasoningTokens, reasoningText) {
+      if (finishReason === "stopped") {
+        return { label: "stopped by user (partial)", kind: "warn" };
+      }
+      if (finishReason === "length") {
+        const noVisibleAnswer = !assistantText || assistantText.trim().length === 0;
+        const didThink = (reasoningTokens || 0) > 0 || (reasoningText && reasoningText.trim().length > 0);
+        if (noVisibleAnswer && didThink) {
+          return {
+            label: "hit max tokens (" + maxTokens + ") — entire budget spent thinking",
+            kind: "warn"
+          };
+        }
+        return {
+          label: "hit max tokens (" + maxTokens + ")",
+          kind: "warn"
+        };
+      }
+      if (finishReason === "stop") {
+        return { label: "end of sequence", kind: "ok" };
+      }
+      return { label: finishReason || "unknown", kind: "neutral" };
+    }
+
+    // WHAT THIS DOES: Translate HTTP/API failures into plain-language explanations with raw API text
+    function classifyApiError(status, rawMessage, retryAfter) {
+      const raw = rawMessage || "";
+      if (!status) {
+        return {
+          plain: "Network error: could not reach api.groq.com. Check your connection or browser blockers.",
+          raw: raw || "Failed to fetch"
+        };
+      }
+      if (status === 401) {
+        return {
+          plain: "API key rejected (401). Check that your Groq key is copied correctly and active.",
+          raw: raw
+        };
+      }
+      if (status === 429) {
+        const waitHint = retryAfter ? " Try again in about " + retryAfter + "s." : "";
+        return {
+          plain: "Rate limit reached (429)." + waitHint + " Wait a moment before sending another request.",
+          raw: raw
+        };
+      }
+      if (status === 404 || /model.*(not found|decommissioned|does not exist|unavailable|no longer)/i.test(raw)) {
+        return {
+          plain: "This model is no longer available. Choose another model from the dropdown.",
+          raw: raw
+        };
+      }
+      if (status === 413 || /context[_ ]?length|too long|maximum context|reduce the length|request too large/i.test(raw)) {
+        return {
+          plain: "This conversation is too long for the model's context limit. Click Reset conversation or shorten your prompt.",
+          raw: raw
+        };
+      }
+      return {
+        plain: "Request failed (HTTP " + status + "). See the raw API message below.",
+        raw: raw
+      };
+    }
+
+    // WHAT THIS DOES: Remove the empty-state notice before adding messages or errors
+    function clearEmptyChatNotice() {
+      const emptyEl = el.chatMessages.querySelector(".chat-empty");
+      if (emptyEl) emptyEl.remove();
+    }
+
+    // WHAT THIS DOES: Append a user message bubble on the right side of the chat panel
+    function appendUserBubble(text) {
+      clearEmptyChatNotice();
+      const row = document.createElement("div");
+      row.className = "msg-row user";
+
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble";
+      bubble.textContent = text;
+
+      row.appendChild(bubble);
+      el.chatMessages.appendChild(row);
+      el.chatMessages.scrollTop = el.chatMessages.scrollHeight;
+      return row;
+    }
+
+    // WHAT THIS DOES: Extract optional inline <think>...</think> tags if a model sends raw thinking inside content
+    function splitThinkTags(rawText) {
+      let think = "";
+      let visible = String(rawText || "");
+
+      visible = visible.replace(/<think>([\s\S]*?)<\/think>/g, function (_, inner) {
+        think += (think ? "\n" : "") + inner;
+        return "";
+      });
+
+      // Handle an unclosed <think> tag while streaming
+      const openIdx = visible.indexOf("<think>");
+      if (openIdx !== -1) {
+        think += (think ? "\n" : "") + visible.slice(openIdx + 7);
+        visible = visible.slice(0, openIdx);
+      }
+
+      return { think: think, visible: visible };
+    }
+
+    // WHAT THIS DOES: Collect web search sources from Groq executed_tools or annotations chunks
+    function collectWebSearchSources(chunk, sourcesList) {
+      const seenUrls = new Set(sourcesList.map(function (s) { return s.url; }));
+
+      function addSource(url, title) {
+        if (!url || typeof url !== "string") return;
+        const cleanUrl = url.trim();
+        if (!/^https?:\/\//i.test(cleanUrl)) return;
+        if (seenUrls.has(cleanUrl)) return;
+        seenUrls.add(cleanUrl);
+        let fallbackTitle = title;
+        if (!fallbackTitle) {
+          try {
+            fallbackTitle = new URL(cleanUrl).hostname;
+          } catch (_) {
+            fallbackTitle = cleanUrl;
+          }
+        }
+        sourcesList.push({ url: cleanUrl, title: fallbackTitle });
+      }
+
+      function scanToolArray(toolsArr) {
+        if (!Array.isArray(toolsArr)) return;
+        toolsArr.forEach(function (tool) {
+          if (!tool) return;
+          const results =
+            (tool.search_results && tool.search_results.results) ||
+            tool.results ||
+            [];
+          if (Array.isArray(results)) {
+            results.forEach(function (r) {
+              if (r && r.url) addSource(r.url, r.title);
+            });
+          }
+          if (typeof tool.output === "string") {
+            try {
+              const parsedOut = JSON.parse(tool.output);
+              const nested = (parsedOut && parsedOut.results) || (Array.isArray(parsedOut) ? parsedOut : []);
+              if (Array.isArray(nested)) {
+                nested.forEach(function (r) {
+                  if (r && r.url) addSource(r.url, r.title);
+                });
+              }
+            } catch (_) {
+              const urls = tool.output.match(/https?:\/\/[^\s"'<>)\]]+/g) || [];
+              urls.forEach(function (u) { addSource(u, ""); });
+            }
+          }
+        });
+      }
+
+      const choice = chunk && chunk.choices && chunk.choices[0] ? chunk.choices[0] : null;
+      if (choice) {
+        if (choice.delta && choice.delta.executed_tools) scanToolArray(choice.delta.executed_tools);
+        if (choice.message && choice.message.executed_tools) scanToolArray(choice.message.executed_tools);
+        if (choice.delta && Array.isArray(choice.delta.annotations)) {
+          choice.delta.annotations.forEach(function (a) {
+            if (a && a.url) addSource(a.url, a.title);
+            if (a && a.url_citation) addSource(a.url_citation.url, a.url_citation.title);
+          });
+        }
+      }
+      if (chunk && chunk.x_groq && chunk.x_groq.executed_tools) {
+        scanToolArray(chunk.x_groq.executed_tools);
+      }
+    }
+
+    // WHAT THIS DOES: Render numbered [1][2][3] source cards below an assistant response
+    function renderSourceCards(containerEl, sources) {
+      if (!sources || sources.length === 0) {
+        containerEl.hidden = true;
+        containerEl.innerHTML = "";
+        return;
+      }
+      containerEl.hidden = false;
+      const cardsHtml = sources
+        .map(function (src, index) {
+          const num = index + 1;
+          return (
+            '<a id="source-' + num + '" class="source-card" href="' +
+            escapeHtml(src.url) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="source-card-title">[' + num + "] " + escapeHtml(src.title) + "</span>" +
+            '<span class="source-card-url">' + escapeHtml(src.url) + "</span>" +
+            "</a>"
+          );
+        })
+        .join("");
+      containerEl.innerHTML =
+        '<div class="sources-title">Web sources</div>' +
+        '<div class="source-cards">' + cardsHtml + "</div>";
+    }
+
+    // WHAT THIS DOES: Create an assistant reply row with Thinking panel, web search status, markdown bubble, sources, meta line, and Request sent JSON
+    function createAssistantReplyRow(meta, requestBody, webSearchActive) {
+      clearEmptyChatNotice();
+      const row = document.createElement("div");
+      row.className = "msg-row assistant";
+
+      const searchStatus = document.createElement("div");
+      searchStatus.className = "search-status";
+      searchStatus.textContent = "Searching the web...";
+      searchStatus.hidden = !webSearchActive;
+
+      const thinkingDetails = document.createElement("details");
+      thinkingDetails.className = "thinking-details";
+      thinkingDetails.open = true;
+      thinkingDetails.hidden = true;
+      const thinkingSummary = document.createElement("summary");
+      thinkingSummary.textContent = "Thinking...";
+      const thinkingBody = document.createElement("div");
+      thinkingBody.className = "thinking-body";
+      thinkingDetails.appendChild(thinkingSummary);
+      thinkingDetails.appendChild(thinkingBody);
+
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble md-content";
+      bubble.innerHTML = webSearchActive
+        ? "<p><em>Waiting for search results...</em></p>"
+        : "<p><em>Connecting...</em></p>";
+
+      const sourcesWrap = document.createElement("div");
+      sourcesWrap.className = "sources-wrap";
+      sourcesWrap.hidden = true;
+
+      const metaLine = document.createElement("div");
+      metaLine.className = "msg-meta";
+
+      const metaText = document.createElement("span");
+      metaText.textContent =
+        meta.model + " · temp " + meta.temperature + " · max " + meta.maxTokens;
+
+      const badge = document.createElement("span");
+      badge.className = "stop-badge neutral";
+      badge.textContent = "streaming...";
+
+      const copyReplyBtn = document.createElement("button");
+      copyReplyBtn.className = "copy-reply-btn";
+      copyReplyBtn.type = "button";
+      copyReplyBtn.textContent = "Copy reply";
+
+      metaLine.appendChild(metaText);
+      metaLine.appendChild(badge);
+      metaLine.appendChild(copyReplyBtn);
+
+      const details = document.createElement("details");
+      details.className = "request-details";
+      const summary = document.createElement("summary");
+      summary.textContent = "Request sent";
+      const pre = document.createElement("pre");
+      const code = document.createElement("code");
+      code.textContent = JSON.stringify(requestBody, null, 2);
+      pre.appendChild(code);
+      details.appendChild(summary);
+      details.appendChild(pre);
+
+      row.appendChild(searchStatus);
+      row.appendChild(thinkingDetails);
+      row.appendChild(bubble);
+      row.appendChild(sourcesWrap);
+      row.appendChild(metaLine);
+      row.appendChild(details);
+
+      el.chatMessages.appendChild(row);
+      el.chatMessages.scrollTop = el.chatMessages.scrollHeight;
+
+      return {
+        row: row,
+        searchStatus: searchStatus,
+        thinkingDetails: thinkingDetails,
+        thinkingSummary: thinkingSummary,
+        thinkingBody: thinkingBody,
+        bubble: bubble,
+        sourcesWrap: sourcesWrap,
+        metaText: metaText,
+        badge: badge,
+        copyReplyBtn: copyReplyBtn
+      };
+    }
+
+    // WHAT THIS DOES: Display a plain-language error banner with the raw API message in small grey text
+    function appendErrorBanner(plainText, rawText) {
+      clearEmptyChatNotice();
+      const banner = document.createElement("div");
+      banner.className = "error-banner";
+
+      const title = document.createElement("div");
+      title.textContent = plainText;
+      banner.appendChild(title);
+
+      if (rawText) {
+        const rawEl = document.createElement("div");
+        rawEl.className = "error-raw";
+        rawEl.textContent = "Raw API message: " + rawText;
+        banner.appendChild(rawEl);
+      }
+
+      el.chatMessages.appendChild(banner);
+      el.chatMessages.scrollTop = el.chatMessages.scrollHeight;
+    }
+
+    // WHAT THIS DOES: Update the Token Usage panel from the API usage object
+    function updateTokenUsageUI(usage) {
+      if (!usage) return;
+      const inputTokens = usage.prompt_tokens ?? "—";
+      const reasoningTokens =
+        usage.completion_tokens_details && usage.completion_tokens_details.reasoning_tokens != null
+          ? usage.completion_tokens_details.reasoning_tokens
+          : 0;
+      const outputTokens = usage.completion_tokens ?? "—";
+      const totalTokens = usage.total_tokens ?? "—";
+
+      el.statInputTokens.textContent = String(inputTokens);
+      el.statReasoningTokens.textContent = String(reasoningTokens);
+      el.statOutputTokens.textContent = String(outputTokens);
+      el.statTotalTokens.textContent = String(totalTokens);
+    }
+
+    // WHAT THIS DOES: Read x-ratelimit-remaining-tokens header and turn amber below 1000
+    function updateRateLimitUI(response) {
+      if (!response || !response.headers) return;
+      const rawRemaining = response.headers.get("x-ratelimit-remaining-tokens");
+      if (rawRemaining === null) {
+        el.statTokensLeft.textContent = "Not exposed by CORS";
+        el.statTokensLeft.title = "Browser fetch can only read x-ratelimit-remaining-tokens if Groq includes it in Access-Control-Expose-Headers.";
+        el.statTokensLeft.classList.remove("is-amber");
+        el.statTokensLeftBox.classList.remove("is-amber");
+        return;
+      }
+
+      const remaining = parseInt(rawRemaining, 10);
+      if (Number.isNaN(remaining)) {
+        el.statTokensLeft.textContent = rawRemaining;
+        el.statTokensLeft.classList.remove("is-amber");
+        el.statTokensLeftBox.classList.remove("is-amber");
+        return;
+      }
+
+      el.statTokensLeft.textContent = remaining.toLocaleString();
+      el.statTokensLeft.title = "From x-ratelimit-remaining-tokens response header";
+      const isLow = remaining < 1000;
+      el.statTokensLeft.classList.toggle("is-amber", isLow);
+      el.statTokensLeftBox.classList.toggle("is-amber", isLow);
+    }
+
+    // WHAT THIS DOES: Copy text to the clipboard and temporarily update button text to Copied!
+    function copyTextWithFeedback(button, textToCopy) {
+      if (!button || !navigator.clipboard) return;
+      const originalLabel = button.dataset.originalLabel || button.textContent;
+      button.dataset.originalLabel = originalLabel;
+      navigator.clipboard.writeText(textToCopy).then(function () {
+        button.textContent = "Copied!";
+        setTimeout(function () {
+          button.textContent = originalLabel;
+        }, 1200);
+      });
+    }
+
+    // WHAT THIS DOES: Build a curl command for the current request using $GROQ_API_KEY
+    function buildCurlSnippet(requestBody) {
+      const jsonStr = JSON.stringify(requestBody, null, 2);
+      const safeForSingleQuotes = jsonStr.replace(/'/g, "'\"'\"'");
+      return (
+        'curl https://api.groq.com/openai/v1/chat/completions \\\n' +
+        '  -H "Content-Type: application/json" \\\n' +
+        '  -H "Authorization: Bearer $GROQ_API_KEY" \\\n' +
+        "  -d '" + safeForSingleQuotes + "'"
+      );
+    }
+
+    // WHAT THIS DOES: Build a Python snippet using the OpenAI client with Groq's base URL and os.environ["GROQ_API_KEY"]
+    function buildPythonSnippet(requestBody) {
+      const groqOnlyKeys = ["reasoning_effort", "reasoning_format", "include_reasoning"];
+      const extraBody = {};
+      groqOnlyKeys.forEach(function (k) {
+        if (requestBody[k] !== undefined) {
+          extraBody[k] = requestBody[k];
+        }
+      });
+
+      const args = [
+        '    model=' + JSON.stringify(requestBody.model),
+        '    messages=' + JSON.stringify(requestBody.messages, null, 4).replace(/\n/g, "\n    "),
+        '    temperature=' + requestBody.temperature,
+        '    max_completion_tokens=' + requestBody.max_completion_tokens
+      ];
+
+      if (requestBody.stop) {
+        args.push('    stop=' + JSON.stringify(requestBody.stop));
+      }
+      if (requestBody.tools) {
+        args.push('    tools=' + JSON.stringify(requestBody.tools));
+      }
+      if (Object.keys(extraBody).length > 0) {
+        args.push('    extra_body=' + JSON.stringify(extraBody).replace(/\btrue\b/g, "True").replace(/\bfalse\b/g, "False"));
+      }
+      args.push('    stream=True');
+      args.push('    stream_options={"include_usage": True}');
+
+      return (
+        'import os\n' +
+        'from openai import OpenAI\n\n' +
+        'client = OpenAI(\n' +
+        '    base_url="https://api.groq.com/openai/v1",\n' +
+        '    api_key=os.environ["GROQ_API_KEY"],\n' +
+        ')\n\n' +
+        'stream = client.chat.completions.create(\n' +
+        args.join(",\n") + "\n" +
+        ')\n\n' +
+        'for chunk in stream:\n' +
+        '    if chunk.choices and chunk.choices[0].delta.content:\n' +
+        '        print(chunk.choices[0].delta.content, end="", flush=True)\n'
+      );
+    }
+
+    // WHAT THIS DOES: Open the View code modal populated with the current playground settings
+    function openViewCodeModal() {
+      const promptText = el.promptInput.value.trim() || "Your prompt here";
+      const previewMessages = state.messages.concat([{ role: "user", content: promptText }]);
+      const requestBody = buildChatRequestBody(previewMessages, true);
+
+      el.curlCodeBlock.textContent = buildCurlSnippet(requestBody);
+      el.pythonCodeBlock.textContent = buildPythonSnippet(requestBody);
+      el.codeModalBackdrop.hidden = false;
+      el.closeCodeModalBtn.focus();
+    }
+
+    // WHAT THIS DOES: Close the View code modal
+    function closeViewCodeModal() {
+      el.codeModalBackdrop.hidden = true;
+    }
+
+    // WHAT THIS DOES: Parse one SSE line into either a JSON payload, a DONE marker, or null
+    function parseSseLine(rawLine) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith(":")) return null;
+      if (!line.startsWith("data:")) return null;
+
+      const payload = line.slice(5).trim();
+      if (payload === "[DONE]") {
+        return { done: true };
+      }
+
+      try {
+        return { done: false, data: JSON.parse(payload) };
+      } catch (_) {
+        return null;
+      }
+    }
+
+    // WHAT THIS DOES: Toggle Submit/Stop button appearance while streaming
+    function setStreamingControls(active) {
+      state.isRequesting = active;
+      if (active) {
+        el.submitBtn.textContent = "Stop";
+        el.submitBtn.classList.remove("btn-primary");
+        el.submitBtn.classList.add("btn-stop");
+        el.composerHint.textContent = "Streaming... click Stop or press Escape to cancel and keep partial text";
+      } else {
+        el.submitBtn.textContent = "Submit";
+        el.submitBtn.classList.remove("btn-stop");
+        el.submitBtn.classList.add("btn-primary");
+        el.composerHint.textContent = "Ctrl+Enter or Cmd+Enter to submit · Escape to stop streaming";
+      }
+    }
+
+    // WHAT THIS DOES: Send a streaming chat completion request to Groq and render chunks, markdown, speed, and usage
+    async function sendStreamingRequest() {
+      if (state.isRequesting) {
+        if (state.abortController) {
+          state.abortController.abort();
+        }
+        return;
+      }
+
+      const apiKey = el.apiKeyInput.value.trim();
+      if (!apiKey) {
+        appendErrorBanner("Paste your Groq API key in the left panel first.", "");
+        el.apiKeyInput.focus();
+        return;
+      }
+
+      const promptText = el.promptInput.value.trim();
+      if (!promptText) {
+        el.promptInput.focus();
+        return;
+      }
+
+      const nextMessages = state.messages.concat([{ role: "user", content: promptText }]);
+      const requestBody = buildChatRequestBody(nextMessages, true);
+      const webSearchActive = Array.isArray(requestBody.tools) && requestBody.tools.length > 0;
+      const userRow = appendUserBubble(promptText);
+      const replyUi = createAssistantReplyRow(
+        {
+          model: requestBody.model,
+          temperature: requestBody.temperature,
+          maxTokens: requestBody.max_completion_tokens
+        },
+        requestBody,
+        webSearchActive
+      );
+
+      state.abortController = new AbortController();
+      setStreamingControls(true);
+
+      el.statTtft.textContent = "—";
+      el.statTotalTime.textContent = "—";
+      el.statTps.textContent = "—";
+
+      const startedAt = performance.now();
+      let firstTokenAt = null;
+      let rawContentText = "";
+      let assistantText = "";
+      let reasoningText = "";
+      let finishReason = null;
+      let usage = null;
+      let resolvedModel = requestBody.model;
+      let wasStoppedByUser = false;
+      let thinkingCollapsedOnAnswer = false;
+      const webSources = [];
+
+      try {
+        const response = await fetch(GROQ_CHAT_URL, {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer " + apiKey,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(requestBody),
+          signal: state.abortController.signal
+        });
+
+        updateRateLimitUI(response);
+
+        if (!response.ok) {
+          const data = await response.json().catch(function () { return null; });
+          const rawMessage =
+            (data && data.error && data.error.message) ||
+            (data && data.message) ||
+            ("HTTP " + response.status + " " + response.statusText);
+          const retryAfter = response.headers.get("retry-after");
+          const classified = classifyApiError(response.status, rawMessage, retryAfter);
+          userRow.remove();
+          replyUi.row.remove();
+          appendErrorBanner(classified.plain, classified.raw);
+          return;
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let lineBuffer = "";
+
+        function handleChunkObject(chunk) {
+          if (chunk.model) {
+            resolvedModel = chunk.model;
+          }
+
+          collectWebSearchSources(chunk, webSources);
+          if (webSources.length > 0) {
+            renderSourceCards(replyUi.sourcesWrap, webSources);
+          }
+
+          const choice = chunk.choices && chunk.choices[0] ? chunk.choices[0] : null;
+          if (choice) {
+            const delta = choice.delta || {};
+            const deltaContent = delta.content || "";
+            const deltaReasoning = delta.reasoning || delta.reasoning_content || "";
+
+            if ((deltaContent || deltaReasoning) && firstTokenAt === null) {
+              firstTokenAt = performance.now();
+              const ttftMs = Math.round(firstTokenAt - startedAt);
+              el.statTtft.textContent = ttftMs + " ms";
+            }
+
+            if (deltaReasoning) {
+              reasoningText += deltaReasoning;
+            }
+
+            if (deltaContent) {
+              rawContentText += deltaContent;
+            }
+
+            // Support both parsed delta.reasoning and fallback inline <think>...</think> tags
+            const split = splitThinkTags(rawContentText);
+            const combinedReasoning = reasoningText + (split.think ? (reasoningText ? "\n" : "") + split.think : "");
+            assistantText = split.visible;
+
+            if (combinedReasoning) {
+              replyUi.thinkingDetails.hidden = false;
+              replyUi.thinkingBody.textContent = combinedReasoning;
+            }
+
+            if (assistantText) {
+              if (!thinkingCollapsedOnAnswer && combinedReasoning) {
+                replyUi.thinkingDetails.open = false;
+                replyUi.thinkingSummary.textContent = "Thought process";
+                thinkingCollapsedOnAnswer = true;
+              }
+              if (webSearchActive) {
+                replyUi.searchStatus.hidden = true;
+              }
+              replyUi.bubble.innerHTML = renderMarkdown(assistantText, webSources);
+              el.chatMessages.scrollTop = el.chatMessages.scrollHeight;
+            }
+
+            if (choice.finish_reason) {
+              finishReason = choice.finish_reason;
+            }
+          }
+
+          // Capture usage from Groq's x_groq object or the trailing usage chunk
+          if (chunk.x_groq && chunk.x_groq.usage) {
+            usage = chunk.x_groq.usage;
+          } else if (chunk.usage) {
+            usage = chunk.usage;
+          }
+        }
+
+        while (true) {
+          const readResult = await reader.read();
+          if (readResult.done) break;
+
+          lineBuffer += decoder.decode(readResult.value, { stream: true });
+          const lines = lineBuffer.split("\n");
+          // Keep the last partial line in the buffer until the next chunk arrives
+          lineBuffer = lines.pop() || "";
+
+          for (let i = 0; i < lines.length; i++) {
+            const parsed = parseSseLine(lines[i]);
+            if (!parsed) continue;
+            if (parsed.done) break;
+            handleChunkObject(parsed.data);
+          }
+        }
+
+        // Flush any remaining buffered line once the stream closes
+        if (lineBuffer.trim()) {
+          const parsed = parseSseLine(lineBuffer);
+          if (parsed && !parsed.done) {
+            handleChunkObject(parsed.data);
+          }
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          wasStoppedByUser = true;
+        } else {
+          userRow.remove();
+          replyUi.row.remove();
+          const classified = classifyApiError(0, err && err.message ? err.message : String(err), null);
+          appendErrorBanner(classified.plain, classified.raw);
+          return;
+        }
+      } finally {
+        state.abortController = null;
+        setStreamingControls(false);
+      }
+
+      const totalSec = (performance.now() - startedAt) / 1000;
+      el.statTotalTime.textContent = totalSec.toFixed(2) + " s";
+      replyUi.searchStatus.hidden = true;
+
+      const finalThinkSplit = splitThinkTags(rawContentText);
+      const finalReasoning = reasoningText + (finalThinkSplit.think ? (reasoningText ? "\n" : "") + finalThinkSplit.think : "");
+      assistantText = finalThinkSplit.visible;
+
+      if (finalReasoning && !thinkingCollapsedOnAnswer && assistantText) {
+        replyUi.thinkingDetails.open = false;
+        replyUi.thinkingSummary.textContent = "Thought process";
+      } else if (finalReasoning && !assistantText) {
+        replyUi.thinkingSummary.textContent = "Thinking (no final answer)";
+      }
+
+      if (webSources.length > 0) {
+        renderSourceCards(replyUi.sourcesWrap, webSources);
+      }
+
+      if (assistantText) {
+        replyUi.bubble.innerHTML = renderMarkdown(assistantText, webSources);
+      } else {
+        replyUi.bubble.innerHTML = "<p><em>(No visible answer returned.)</em></p>";
+      }
+
+      if (wasStoppedByUser) {
+        finishReason = "stopped";
+      }
+
+      // Store reply text on the row for the per-reply Copy button and commit turn
+      replyUi.row.dataset.replyText = assistantText;
+      state.messages = nextMessages.concat([{ role: "assistant", content: assistantText }]);
+      el.promptInput.value = "";
+      analyzePrompt("");
+
+      const reasoningTokens =
+        usage && usage.completion_tokens_details && usage.completion_tokens_details.reasoning_tokens != null
+          ? usage.completion_tokens_details.reasoning_tokens
+          : 0;
+
+      const badgeInfo = formatStopReasonBadge(
+        finishReason,
+        requestBody.max_completion_tokens,
+        assistantText,
+        reasoningTokens,
+        finalReasoning
+      );
+
+      replyUi.metaText.textContent =
+        resolvedModel + " · temp " + requestBody.temperature + " · max " + requestBody.max_completion_tokens;
+      replyUi.badge.className = "stop-badge " + badgeInfo.kind;
+      replyUi.badge.textContent = badgeInfo.label;
+
+      if (usage) {
+        updateTokenUsageUI(usage);
+        if (usage.completion_time && usage.completion_time > 0 && usage.completion_tokens) {
+          el.statTps.textContent = Math.round(usage.completion_tokens / usage.completion_time) + " tok/s";
+        } else if (usage.completion_tokens && firstTokenAt !== null) {
+          const genSec = Math.max(0.01, (performance.now() - firstTokenAt) / 1000);
+          el.statTps.textContent = Math.round(usage.completion_tokens / genSec) + " tok/s";
+        }
+      } else if (firstTokenAt !== null && assistantText.length > 0) {
+        // Approximate throughput when stopped mid-stream before final usage chunk arrives
+        const genSec = Math.max(0.05, (performance.now() - firstTokenAt) / 1000);
+        const estTokens = Math.max(1, Math.round(assistantText.length / 4));
+        el.statTps.textContent = "~" + Math.round(estTokens / genSec) + " tok/s";
+      }
+    }
+
+    // WHAT THIS DOES: Wire up all UI event listeners, shortcuts, copy handlers, and View code modal
+    function initApp() {
+      populateModelDropdown(FALLBACK_MODELS, "Using fallback list", "openai/gpt-oss-20b");
+      initApiKeyControls();
+      initPromptAnalysis();
+
+      el.modelSelect.addEventListener("change", applyModelCapabilities);
+
+      el.tempSlider.addEventListener("input", function () {
+        setTemperature(el.tempSlider.value);
+      });
+
+      el.tempNumber.addEventListener("change", function () {
+        setTemperature(el.tempNumber.value);
+      });
+
+      el.maxTokensSlider.addEventListener("input", function () {
+        el.maxTokensValue.textContent = el.maxTokensSlider.value;
+      });
+
+      el.resetChatBtn.addEventListener("click", resetConversation);
+
+      el.submitBtn.addEventListener("click", sendStreamingRequest);
+
+      el.promptInput.addEventListener("keydown", function (event) {
+        if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+          event.preventDefault();
+          sendStreamingRequest();
+        }
+      });
+
+      // Escape stops an active stream (keeping partial text) or closes the View code modal
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape") return;
+        if (!el.codeModalBackdrop.hidden) {
+          closeViewCodeModal();
+          return;
+        }
+        if (state.isRequesting && state.abortController) {
+          state.abortController.abort();
+        }
+      });
+
+      // Event delegation for Copy buttons on markdown code blocks and assistant replies
+      el.chatMessages.addEventListener("click", function (event) {
+        const codeCopyBtn = event.target.closest(".copy-code-btn");
+        if (codeCopyBtn) {
+          const wrap = codeCopyBtn.closest(".md-code-wrap");
+          const codeEl = wrap ? wrap.querySelector("pre code") : null;
+          if (codeEl) copyTextWithFeedback(codeCopyBtn, codeEl.textContent);
+          return;
+        }
+
+        const replyCopyBtn = event.target.closest(".copy-reply-btn");
+        if (replyCopyBtn) {
+          const row = replyCopyBtn.closest(".msg-row.assistant");
+          const textToCopy = row ? (row.dataset.replyText || "") : "";
+          copyTextWithFeedback(replyCopyBtn, textToCopy);
+        }
+      });
+
+      // View code modal open, close, and snippet copy handlers
+      el.viewCodeBtn.addEventListener("click", openViewCodeModal);
+      el.closeCodeModalBtn.addEventListener("click", closeViewCodeModal);
+      el.codeModalBackdrop.addEventListener("click", function (event) {
+        if (event.target === el.codeModalBackdrop) {
+          closeViewCodeModal();
+        }
+      });
+      el.copyCurlBtn.addEventListener("click", function () {
+        copyTextWithFeedback(el.copyCurlBtn, el.curlCodeBlock.textContent);
+      });
+      el.copyPythonBtn.addEventListener("click", function () {
+        copyTextWithFeedback(el.copyPythonBtn, el.pythonCodeBlock.textContent);
+      });
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

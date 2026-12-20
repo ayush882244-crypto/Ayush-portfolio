@@ -16,10 +16,11 @@ interface WorkSectionProps {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-type FilterKey = 'ALL' | 'PRODUCT' | 'ORIGINAL' | 'FOUNDATIONS' | 'CONTRIBUTIONS' | 'FORKS';
+type FilterKey = 'ALL' | 'PRODUCT' | 'AI_TOOLS' | 'ORIGINAL' | 'FOUNDATIONS' | 'CONTRIBUTIONS' | 'FORKS';
 const FILTERS: { key: FilterKey; label: string }[] = [
   { key: 'ALL', label: 'All Work' },
   { key: 'PRODUCT', label: 'Live Product' },
+  { key: 'AI_TOOLS', label: 'AI / LLM Demos' },
   { key: 'ORIGINAL', label: 'Original Builds' },
   { key: 'CONTRIBUTIONS', label: 'System & AI PRs' },
   { key: 'FOUNDATIONS', label: 'Systems Log' },
@@ -155,13 +156,16 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
 
   const saathi = FEATURED_PROJECTS[0];
   const newtonsLobby = FEATURED_PROJECTS[1];
-  const ayush8092 = FEATURED_PROJECTS[2];
-  const detective = FEATURED_PROJECTS[3];
-  const systemAi = FEATURED_PROJECTS[4];
-  const guessing = FEATURED_PROJECTS[5];
+  const llmPipeline = FEATURED_PROJECTS[2];
+  const llmPlayground = FEATURED_PROJECTS[3];
+  const ayush8092 = FEATURED_PROJECTS[4];
+  const detective = FEATURED_PROJECTS[5];
+  const systemAi = FEATURED_PROJECTS[6];
+  const guessing = FEATURED_PROJECTS[7];
 
   const showSaathi = filter === 'ALL' || filter === 'PRODUCT';
   const showNewtonsLobby = filter === 'ALL' || filter === 'PRODUCT';
+  const showLlmTools = filter === 'ALL' || filter === 'AI_TOOLS';
   const showAyush8092 = filter === 'ALL' || filter === 'ORIGINAL';
   const showDetective = filter === 'ALL' || filter === 'FOUNDATIONS';
   const showSystemAi = filter === 'ALL' || filter === 'CONTRIBUTIONS';
@@ -176,7 +180,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
       <div className="section-header-strip">
         <span className="section-num-badge vermilion">03</span>
         <span className="mono-label">Selected Work — Case Studies &amp; Public Archive</span>
-        <span className="mono-label strip-right">6 CASE STUDIES · ETHGLOBAL · 5 PRS</span>
+        <span className="mono-label strip-right">8 CASE STUDIES · 2 LIVE DEMOS · 5 PRS</span>
       </div>
 
       <div className="work-intro">
@@ -363,7 +367,173 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
         </motion.article>
       )}
 
-      {/* CASE 03: Reversed Split Visual (Ayush-8092 — Vermilion + Interactive Module Switcher) */}
+      {/* CASES 03 & 04: Interactive AI / LLM Engineering Double Spread */}
+      {showLlmTools && (
+        <div className="case-llm-spread">
+          <motion.article
+            className="llm-card llm-card-pipeline"
+            initial={{ y: 20 }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.45, ease: EASE }}
+          >
+            <div>
+              <div className="case-meta-top">
+                <span className="case-index-big">{llmPipeline.index}</span>
+                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+                  <span className="case-status-pill cobalt">{llmPipeline.statusLabel}</span>
+                  <span className="case-status-pill">PLOTLY 3D</span>
+                </div>
+              </div>
+
+              <div className="llm-mini-graphic" aria-hidden="true">
+                <svg viewBox="0 0 420 96" width="100%" fill="none">
+                  <rect x="4" y="14" width="102" height="68" fill="#FAF8F3" stroke="#111110" strokeWidth="1.5" />
+                  <text x="55" y="45" textAnchor="middle" fill="#111110" fontFamily="JetBrains Mono, monospace" fontSize="11" fontWeight="700">RAW TEXT</text>
+                  <text x="55" y="63" textAnchor="middle" fill="#5D5B55" fontFamily="JetBrains Mono, monospace" fontSize="9">input string</text>
+                  <line x1="106" y1="48" x2="152" y2="48" stroke="#143BFF" strokeWidth="2" />
+                  <polygon points="152,43 162,48 152,53" fill="#143BFF" />
+                  <rect x="162" y="14" width="102" height="68" fill="#143BFF" />
+                  <text x="213" y="45" textAnchor="middle" fill="#FFFFFF" fontFamily="JetBrains Mono, monospace" fontSize="11" fontWeight="700">TOKENS</text>
+                  <text x="213" y="63" textAnchor="middle" fill="rgba(255,255,255,0.85)" fontFamily="JetBrains Mono, monospace" fontSize="9">IDs &amp; splits</text>
+                  <line x1="264" y1="48" x2="310" y2="48" stroke="#E84A27" strokeWidth="2" />
+                  <polygon points="310,43 320,48 310,53" fill="#E84A27" />
+                  <rect x="320" y="14" width="96" height="68" fill="#111110" />
+                  <circle cx="352" cy="40" r="6" fill="#E84A27" />
+                  <circle cx="382" cy="34" r="5" fill="#143BFF" />
+                  <circle cx="370" cy="60" r="5" fill="#F4EFE6" />
+                  <line x1="352" y1="40" x2="382" y2="34" stroke="rgba(244,239,230,0.45)" strokeWidth="1" />
+                  <line x1="352" y1="40" x2="370" y2="60" stroke="rgba(244,239,230,0.45)" strokeWidth="1" />
+                </svg>
+              </div>
+
+              <h3 className="case-title" style={{ fontSize: 'clamp(2.3rem, 4vw, 3.4rem)' }}>
+                {llmPipeline.title}
+              </h3>
+              <p className="case-subtitle">{llmPipeline.subtitle}</p>
+              <p className="case-summary" style={{ marginTop: '0.85rem' }}>
+                {llmPipeline.summary}
+              </p>
+
+              <div className="stack-tag-row" style={{ marginTop: '1.1rem' }}>
+                {llmPipeline.stack.map((t) => (
+                  <span key={t} className="stack-tag">{t}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="case-actions">
+              <a
+                href={llmPipeline.links[0].url}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary"
+              >
+                <Globe size={15} />
+                <span>Launch Demo</span>
+                <ArrowUpRight size={15} />
+              </a>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => onSelectProject(llmPipeline)}
+              >
+                <FileText size={15} />
+                <span>Case Breakdown</span>
+              </button>
+            </div>
+          </motion.article>
+
+          <motion.article
+            className="llm-card llm-card-playground"
+            initial={{ y: 20 }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.45, delay: 0.05, ease: EASE }}
+          >
+            <div>
+              <div className="case-meta-top" style={{ borderBottomColor: 'rgba(244,239,230,0.22)' }}>
+                <span className="case-index-big" style={{ color: 'var(--bg-ivory)' }}>
+                  {llmPlayground.index}
+                </span>
+                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+                  <span className="case-status-pill" style={{ background: 'var(--vermilion)', borderColor: 'var(--vermilion)', color: '#fff' }}>
+                    {llmPlayground.statusLabel}
+                  </span>
+                  <span className="case-status-pill" style={{ background: 'transparent', borderColor: 'rgba(244,239,230,0.4)', color: 'var(--bg-ivory)' }}>
+                    GROQ API
+                  </span>
+                </div>
+              </div>
+
+              <div className="llm-mini-graphic is-dark" aria-hidden="true">
+                <svg viewBox="0 0 420 96" width="100%" fill="none">
+                  <rect x="4" y="10" width="128" height="76" stroke="rgba(244,239,230,0.35)" fill="rgba(255,255,255,0.03)" />
+                  <text x="16" y="32" fill="#E84A27" fontFamily="JetBrains Mono, monospace" fontSize="9" fontWeight="700">CONTROLS</text>
+                  <rect x="16" y="42" width="100" height="8" fill="rgba(244,239,230,0.2)" />
+                  <rect x="16" y="56" width="76" height="8" fill="#143BFF" />
+                  <rect x="16" y="70" width="88" height="6" fill="rgba(244,239,230,0.14)" />
+
+                  <rect x="144" y="10" width="144" height="76" stroke="rgba(244,239,230,0.35)" fill="rgba(255,255,255,0.05)" />
+                  <text x="156" y="32" fill="#F4EFE6" fontFamily="JetBrains Mono, monospace" fontSize="9" fontWeight="700">gpt-oss-120b</text>
+                  <text x="156" y="50" fill="rgba(244,239,230,0.72)" fontFamily="JetBrains Mono, monospace" fontSize="8">prompt → completion</text>
+                  <rect x="156" y="62" width="60" height="14" fill="#E84A27" />
+                  <text x="186" y="72" textAnchor="middle" fill="#FFFFFF" fontFamily="JetBrains Mono, monospace" fontSize="8" fontWeight="700">SUBMIT</text>
+
+                  <rect x="300" y="10" width="116" height="76" stroke="rgba(244,239,230,0.35)" fill="rgba(255,255,255,0.03)" />
+                  <text x="312" y="32" fill="#143BFF" fontFamily="JetBrains Mono, monospace" fontSize="9" fontWeight="700">INSIGHTS</text>
+                  <text x="312" y="48" fill="rgba(244,239,230,0.8)" fontFamily="JetBrains Mono, monospace" fontSize="8">• Analysis</text>
+                  <text x="312" y="62" fill="rgba(244,239,230,0.8)" fontFamily="JetBrains Mono, monospace" fontSize="8">• Speed / Tok</text>
+                  <text x="312" y="76" fill="rgba(244,239,230,0.8)" fontFamily="JetBrains Mono, monospace" fontSize="8">• curl / Py</text>
+                </svg>
+              </div>
+
+              <h3 className="case-title" style={{ fontSize: 'clamp(2.3rem, 4vw, 3.4rem)', color: 'var(--bg-ivory)' }}>
+                {llmPlayground.title}
+              </h3>
+              <p className="case-subtitle" style={{ color: 'rgba(244,239,230,0.78)' }}>
+                {llmPlayground.subtitle}
+              </p>
+              <p className="case-summary" style={{ marginTop: '0.85rem', color: 'rgba(244,239,230,0.8)' }}>
+                {llmPlayground.summary}
+              </p>
+
+              <div className="stack-tag-row" style={{ marginTop: '1.1rem' }}>
+                {llmPlayground.stack.map((t) => (
+                  <span key={t} className="stack-tag" style={{ background: 'rgba(255,255,255,0.06)', borderColor: 'rgba(244,239,230,0.28)', color: 'var(--bg-ivory)' }}>
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="case-actions">
+              <a
+                href={llmPlayground.links[0].url}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary"
+                style={{ background: 'var(--vermilion)', borderColor: 'var(--bg-ivory)', color: '#fff', boxShadow: '4px 4px 0 var(--bg-ivory)' }}
+              >
+                <Globe size={15} />
+                <span>Launch Demo</span>
+                <ArrowUpRight size={15} />
+              </a>
+              <button
+                type="button"
+                className="btn-secondary"
+                style={{ background: 'transparent', borderColor: 'rgba(244,239,230,0.5)', color: 'var(--bg-ivory)', boxShadow: '4px 4px 0 var(--cobalt)' }}
+                onClick={() => onSelectProject(llmPlayground)}
+              >
+                <FileText size={15} />
+                <span>Case Breakdown</span>
+              </button>
+            </div>
+          </motion.article>
+        </div>
+      )}
+
+      {/* CASE 05: Reversed Split Visual (Ayush-8092 — Vermilion + Interactive Module Switcher) */}
       {showAyush8092 && (
         <motion.article
           className="case-split-reversed"

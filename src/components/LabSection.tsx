@@ -1,40 +1,55 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { LAB_ENTRIES } from '../data/portfolioData';
+import { ArrowUpRight } from 'lucide-react';
+import { LAB_ENTRIES, PROFILE } from '../data/portfolioData';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-type AccentPalette = 'cobalt' | 'vermilion' | 'ivory';
+const DIRECT_LINKS = [
+  {
+    code: 'URL·01',
+    label: 'LLM Pipeline Explorer',
+    sub: 'Tokenizer & 3D Embeddings (Live Demo)',
+    url: `${import.meta.env.BASE_URL}demos/llm-pipeline/`,
+  },
+  {
+    code: 'URL·02',
+    label: 'LLM Playground',
+    sub: 'Groq API Workbench (Live Demo)',
+    url: `${import.meta.env.BASE_URL}demos/llm-playground/`,
+  },
+  {
+    code: 'URL·03',
+    label: 'SAATHI (साथी)',
+    sub: 'saathi-8b9bc.web.app',
+    url: PROFILE.saathiUrl,
+  },
+  {
+    code: 'URL·04',
+    label: "Newton's Lobby — ETHGlobal",
+    sub: 'ethglobal.com/showcase/newtons-lobby-d1rc8',
+    url: PROFILE.ethglobalUrl,
+  },
+  {
+    code: 'URL·05',
+    label: 'Digital Detective',
+    sub: 'github.com/ayush882244-crypto/digital-detective-8092',
+    url: 'https://github.com/ayush882244-crypto/digital-detective-8092',
+  },
+  {
+    code: 'URL·06',
+    label: 'System & AI — Go PRs',
+    sub: 'github.com/nst-org/exercism-go (PR #35, #37, #38, #40, #41)',
+    url: 'https://github.com/nst-org/exercism-go/pulls/ayush882244-crypto',
+  },
+];
 
 export function LabSection() {
-  const [cols, setCols] = useState<4 | 6>(4);
-  const [tilt, setTilt] = useState<0 | 18 | 45>(18);
-  const [palette, setPalette] = useState<AccentPalette>('cobalt');
-  const [activeIndices, setActiveIndices] = useState<number[]>([0, 3, 5, 6, 9, 12, 15]);
-
-  const totalCells = cols === 4 ? 16 : 24;
-
-  const paletteColor =
-    palette === 'cobalt'
-      ? '#143BFF'
-      : palette === 'vermilion'
-      ? '#E84A27'
-      : '#F4EFE6';
-
-  const glyphColor = palette === 'ivory' ? '#111110' : '#FAF8F3';
-
-  const toggleCell = (idx: number) => {
-    setActiveIndices((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
-    );
-  };
-
   return (
     <section id="lab" className="lab-section" aria-labelledby="lab-heading">
       <div className="section-header-strip is-dark">
         <span className="section-num-badge ivory">05</span>
-        <span className="mono-label">Digital Lab — Experiments &amp; Active Curiosity</span>
-        <span className="mono-label strip-right">INTERACTIVE CSS / SVG STUDY</span>
+        <span className="mono-label">Digital Lab — Active Explorations &amp; Direct Links</span>
+        <span className="mono-label strip-right">LIVE DEMOS &amp; REPOS</span>
       </div>
 
       <div className="lab-layout">
@@ -77,117 +92,37 @@ export function LabSection() {
           </div>
         </div>
 
-        {/* Live Interactive Swiss Kinetic Grid Experiment */}
+        {/* Clean Direct Project URL Directory */}
         <div className="lab-playground-col">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '1rem', flexWrap: 'wrap' }}>
             <span className="mono-label" style={{ color: 'var(--vermilion)' }}>
-              LAB·PLAYGROUND / 001
+              QUICK PROJECT URLS
             </span>
             <span className="mono-label" style={{ color: 'rgba(244,239,230,0.65)' }}>
-              CLICK ANY TILE TO TOGGLE
+              OPEN DIRECTLY ↗
             </span>
           </div>
 
-          <div className="swiss-lab-box">
-            <div
-              className="swiss-lab-stage"
-              style={{
-                gridTemplateColumns: `repeat(${cols}, 1fr)`,
-                backgroundColor: '#111110',
-              }}
-              aria-label="Interactive Swiss geometric grid composer"
-            >
-              {Array.from({ length: totalCells }).map((_, idx) => {
-                const isOn = activeIndices.includes(idx);
-                const shapeVariant = idx % 3;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    className="swiss-lab-cell"
-                    onClick={() => toggleCell(idx)}
-                    aria-label={`Toggle grid cell ${idx + 1}`}
-                    aria-pressed={isOn}
-                    style={{
-                      backgroundColor: isOn ? paletteColor : 'transparent',
-                      transform: isOn ? `scale(${tilt === 45 ? 0.78 : tilt === 18 ? 0.88 : 1}) rotate(${tilt}deg)` : 'scale(1) rotate(0deg)',
-                    }}
-                  >
-                    <span
-                      style={{
-                        display: 'block',
-                        width: shapeVariant === 0 ? '48%' : '36%',
-                        height: shapeVariant === 1 ? '4px' : '48%',
-                        borderRadius: shapeVariant === 0 ? '999px' : '0px',
-                        backgroundColor: isOn ? glyphColor : 'rgba(244,239,230,0.22)',
-                      }}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="swiss-lab-controls">
-              <div className="lab-ctrl-group">
-                <span className="mono-label" style={{ color: 'rgba(244,239,230,0.6)', fontSize: '0.62rem' }}>
-                  Grid Density
-                </span>
-                <div className="lab-ctrl-btns">
-                  {([4, 6] as const).map((n) => (
-                    <button
-                      key={n}
-                      type="button"
-                      className={`lab-ctrl-btn ${cols === n ? 'is-active' : ''}`}
-                      onClick={() => setCols(n)}
-                    >
-                      {n}×4
-                    </button>
-                  ))}
+          <div className="lab-url-list">
+            {DIRECT_LINKS.map((item) => (
+              <a
+                key={item.code}
+                href={item.url}
+                target="_blank"
+                rel="noreferrer"
+                className="lab-url-row"
+              >
+                <div className="lab-url-left">
+                  <span className="lab-url-code">{item.code}</span>
+                  <div>
+                    <strong>{item.label}</strong>
+                    <span className="lab-url-sub">{item.sub}</span>
+                  </div>
                 </div>
-              </div>
-
-              <div className="lab-ctrl-group">
-                <span className="mono-label" style={{ color: 'rgba(244,239,230,0.6)', fontSize: '0.62rem' }}>
-                  Axis Angle
-                </span>
-                <div className="lab-ctrl-btns">
-                  {([0, 18, 45] as const).map((deg) => (
-                    <button
-                      key={deg}
-                      type="button"
-                      className={`lab-ctrl-btn ${tilt === deg ? 'is-active' : ''}`}
-                      onClick={() => setTilt(deg)}
-                    >
-                      {deg}°
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="lab-ctrl-group">
-                <span className="mono-label" style={{ color: 'rgba(244,239,230,0.6)', fontSize: '0.62rem' }}>
-                  Pigment
-                </span>
-                <div className="lab-ctrl-btns">
-                  {(['cobalt', 'vermilion', 'ivory'] as const).map((c) => (
-                    <button
-                      key={c}
-                      type="button"
-                      className={`lab-ctrl-btn ${palette === c ? 'is-active' : ''}`}
-                      onClick={() => setPalette(c)}
-                    >
-                      {c.slice(0, 3).toUpperCase()}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
+                <ArrowUpRight size={18} />
+              </a>
+            ))}
           </div>
-
-          <p style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.55, color: 'rgba(244,239,230,0.68)' }}>
-            Pure CSS Grid &amp; transform geometry — no WebGL or heavy canvas needed.
-            Proof that disciplined typography, proportion, and direct interaction carry strong visual weight.
-          </p>
         </div>
       </div>
     </section>

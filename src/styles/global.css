@@ -1392,7 +1392,44 @@ button {
   background: #fff;
 }
 
-/* Case Study 03: Reversed Split Visual (Vermilion) */
+/* Cases 03 & 04: AI / LLM Interactive Demos Double Spread */
+.case-llm-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1.5px solid var(--rule);
+}
+
+.llm-card {
+  padding: clamp(2rem, 4vw, 3.25rem) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+}
+
+.llm-card-pipeline {
+  background: var(--bg-paper);
+  border-right: 1.5px solid var(--rule);
+}
+
+.llm-card-playground {
+  background: var(--ink);
+  color: var(--bg-ivory);
+}
+
+.llm-mini-graphic {
+  margin: 1.25rem 0 1.15rem;
+  border: 1px solid var(--rule-soft);
+  background: var(--bg-ivory);
+  padding: 0.65rem;
+}
+
+.llm-mini-graphic.is-dark {
+  border-color: rgba(244, 239, 230, 0.2);
+  background: #171715;
+}
+
+/* Case Study 05: Reversed Split Visual (Vermilion) */
 .case-split-reversed {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
@@ -2142,7 +2179,63 @@ button {
   color: rgba(244, 239, 230, 0.86);
 }
 
-/* Interactive Swiss Grid Experiment Panel */
+/* Clean Direct Project URL Directory inside Digital Lab */
+.lab-url-list {
+  border-top: 1px solid var(--rule-light);
+  display: flex;
+  flex-direction: column;
+}
+
+.lab-url-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 0.4rem;
+  border-bottom: 1px solid var(--rule-light);
+  color: var(--bg-ivory);
+  transition: padding-left 0.2s var(--ease-editorial), color 0.18s var(--ease-editorial), background-color 0.18s var(--ease-editorial);
+}
+
+.lab-url-row:hover {
+  padding-left: 0.9rem;
+  color: var(--vermilion);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.lab-url-left {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.lab-url-code {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--cobalt);
+  flex-shrink: 0;
+}
+
+.lab-url-left strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.lab-url-sub {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(244, 239, 230, 0.64);
+  word-break: break-all;
+}
+
 .lab-playground-col {
   padding: clamp(3rem, 6vw, 5rem) var(--gutter);
   display: flex;
@@ -2484,11 +2577,17 @@ button {
 
   .case-hero-spread,
   .case-eth-spread,
+  .case-llm-spread,
   .case-split-reversed,
   .case-horizontal-band,
   .case-bottom-spread,
   .contact-hero {
     grid-template-columns: 1fr;
+  }
+
+  .llm-card-pipeline {
+    border-right: none;
+    border-bottom: 1.5px solid var(--rule);
   }
 
   .case-cert-panel {

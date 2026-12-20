@@ -21,7 +21,7 @@ export interface ProjectCase {
   index: string;
   title: string;
   subtitle: string;
-  category: 'PRODUCT' | 'ORIGINAL' | 'FOUNDATIONS' | 'CONTRIBUTIONS' | 'FORK';
+  category: 'PRODUCT' | 'AI_TOOLS' | 'ORIGINAL' | 'FOUNDATIONS' | 'CONTRIBUTIONS' | 'FORK';
   accent: 'cobalt' | 'vermilion' | 'ink';
   year: string;
   statusLabel: string;
@@ -93,6 +93,8 @@ export const PROFILE = {
   saathiUrl: 'https://saathi-8b9bc.web.app/',
   ethglobalUrl: 'https://ethglobal.com/showcase/newtons-lobby-d1rc8',
   ethglobalCertPath: `${import.meta.env.BASE_URL}assets/ethglobal-mumbai-2026.jpg`,
+  llmPipelineUrl: `${import.meta.env.BASE_URL}demos/llm-pipeline/`,
+  llmPlaygroundUrl: `${import.meta.env.BASE_URL}demos/llm-playground/`,
   portraitPath: `${import.meta.env.BASE_URL}assets/ayush-portrait.jpg`,
   shortBio:
     'First-year Computer Science student specializing in AI & Machine Learning at Newton School of Technology, Bengaluru. Learning from first principles, shipping honest code in public, and exploring how software, AI, and thoughtful design solve real problems.',
@@ -193,8 +195,66 @@ export const FEATURED_PROJECTS: ProjectCase[] = [
     layoutVariant: 'split-visual',
   },
   {
-    id: 'ayush-8092',
+    id: 'llm-pipeline',
     index: '03',
+    title: 'LLM Pipeline Explorer',
+    subtitle: 'Interactive Tokenizer & 3D Embeddings Visualizer',
+    category: 'AI_TOOLS',
+    accent: 'cobalt',
+    year: '2026',
+    statusLabel: 'LIVE DEMO',
+    summary:
+      'A standalone single-file web visualizer breaking down how LLMs convert raw text into tokens and plot semantic relationships as interactive 3D embeddings with closest-pair inspection.',
+    whatItDoes:
+      'Combines an interactive Tokenizer (Part 1) with an interactive 3D Embeddings Explorer powered by Plotly (Part 2) and a Closest Pairs view to inspect semantic similarity directly in the browser.',
+    whyBuilt:
+      'Built while studying AI & ML fundamentals to make abstract concepts like tokenization, vector representations, and semantic proximity tangible and explorable without installing a backend.',
+    contribution:
+      'Single-file HTML/CSS/JS interactive visualizer (44 KB) bundled directly inside Portfolio V2 so visitors can run it live without local file:// links.',
+    implementationNotes: [
+      'Part 1: Interactive Tokenizer card breaking down input text visually.',
+      'Part 2: 3D Plotly vector space (plotly-4.3.0.min.js) with Closest Pairs similarity breakdown.',
+      'Zero build step or server required — runs 100% client-side in the browser.',
+    ],
+    stack: ['HTML / CSS / JS', 'Plotly 3D', 'Tokenization', 'Embeddings'],
+    links: [
+      { label: 'Launch Live Demo', url: `${import.meta.env.BASE_URL}demos/llm-pipeline/`, kind: 'live' },
+    ],
+    featured: true,
+    layoutVariant: 'compact-card',
+  },
+  {
+    id: 'llm-playground',
+    index: '04',
+    title: 'LLM Playground',
+    subtitle: 'Client-Side Groq API Workbench & Code Generator',
+    category: 'AI_TOOLS',
+    accent: 'vermilion',
+    year: '2026',
+    statusLabel: 'LIVE DEMO',
+    summary:
+      'A dark-theme three-column browser workbench for experimenting with Groq-hosted LLMs — featuring model capability routing, prompt analysis, speed & token metrics, and instant curl/Python code export.',
+    whatItDoes:
+      'Lets developers paste their own Groq API key (kept only in browser sessionStorage and sent straight to api.groq.com), test multi-turn prompts across models (including openai/gpt-oss-120b and 20b), inspect prompt analysis, latency speed, and token usage, and copy ready-to-run curl or Python snippets.',
+    whyBuilt:
+      'Built to explore real LLM inference parameters, latency/token trade-offs, and API code generation in a clean self-contained interface with zero backend key storage.',
+    contribution:
+      'Single-file HTML/CSS/JS interactive workbench (97 KB) bundled live inside Portfolio V2. Contains zero hardcoded API keys — exported snippets safely reference $GROQ_API_KEY / os.environ["GROQ_API_KEY"].',
+    implementationNotes: [
+      'Three-column dark workspace with Prompt analysis, Speed, and Token usage insight panels.',
+      'Model capability map handles reasoning and web-search flags per model (e.g., openai/gpt-oss-120b, openai/gpt-oss-20b).',
+      'Built-in View code modal generates sanitized curl and Python (OpenAI SDK + Groq base URL) snippets.',
+    ],
+    stack: ['HTML / CSS / JS', 'Groq API', 'Prompt Engineering', 'Token Metrics', 'Python / curl'],
+    links: [
+      { label: 'Launch Live Demo', url: `${import.meta.env.BASE_URL}demos/llm-playground/`, kind: 'live' },
+    ],
+    featured: true,
+    layoutVariant: 'compact-card',
+  },
+  {
+    id: 'ayush-8092',
+    index: '05',
     title: 'Ayush-8092',
     subtitle: 'Modular Visual Python & QR Toolkit',
     category: 'ORIGINAL',
@@ -223,7 +283,7 @@ export const FEATURED_PROJECTS: ProjectCase[] = [
   },
   {
     id: 'digital-detective-8092',
-    index: '04',
+    index: '06',
     title: 'Digital Detective',
     subtitle: '9-Mission CS Systems Field Log & Number Converters (digital-detective-8092)',
     category: 'FOUNDATIONS',
@@ -254,7 +314,7 @@ export const FEATURED_PROJECTS: ProjectCase[] = [
   },
   {
     id: 'exercism-go-prs',
-    index: '05',
+    index: '07',
     title: 'System & AI — Go PRs',
     subtitle: '5 Open Pull Requests to nst-org/exercism-go (Track S250)',
     category: 'CONTRIBUTIONS',
@@ -289,7 +349,7 @@ export const FEATURED_PROJECTS: ProjectCase[] = [
   },
   {
     id: 'number-guessing-game',
-    index: '06',
+    index: '08',
     title: 'Number Guessing Game',
     subtitle: 'First Public Python Build',
     category: 'ORIGINAL',
@@ -438,7 +498,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'HTML & CSS', stage: 'Building', context: 'Semantic layouts, responsive editorial design, personal portfolio builds' },
       { name: 'Go', stage: 'Learning', context: 'Active practice & 5 open PRs (#35, #37, #38, #40, #41) to nst-org/exercism-go' },
       { name: 'Shell / Bash', stage: 'Practicing', context: 'CLI pipes, permissions, arithmetic loops & number_converter.sh in digital-detective-8092' },
-      { name: 'JavaScript / TypeScript', stage: 'Exploring', context: 'Modern frontend interactivity and web application foundations' },
+      { name: 'JavaScript / TypeScript', stage: 'Exploring', context: 'Browser-based LLM Pipeline Explorer, LLM Playground (Groq API), and Portfolio V2' },
     ],
   },
   {
@@ -462,7 +522,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     tagline: 'Where my B.Tech specialization and long-term engineering ambitions point.',
     accent: 'ink',
     items: [
-      { name: 'AI & Machine Learning', stage: 'Learning', context: '1st-year B.Tech specialization at Newton School of Technology' },
+      { name: 'AI & Machine Learning', stage: 'Learning', context: '1st-year B.Tech specialization, LLM Pipeline Explorer & Groq LLM Playground' },
       { name: 'Civic & Societal Web Apps', stage: 'Building', context: 'Live web experience with SAATHI community reporting platform' },
       { name: 'AI-Assisted Workflows', stage: 'Exploring', context: 'Studying quality gates, testing & structured review via vibe-engineering' },
       { name: 'Full-Stack Web & Mobile', stage: 'Exploring', context: 'Architecture patterns connecting UI, data storage, and live services' },
@@ -480,7 +540,7 @@ export const LAB_ENTRIES: LabEntry[] = [
     status: 'ACTIVE',
     description:
       'Building the mathematical, Python, and systems groundwork behind my AI/ML specialization while studying how structured LLM workflows can assist real engineering.',
-    artifacts: ['NST Year 1 Track', 'SAATHI AI Platform', 'vibe-engineering Study'],
+    artifacts: ['LLM Pipeline', 'LLM Playground', 'SAATHI AI Platform'],
   },
   {
     id: 'lab-visual-python',
