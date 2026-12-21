@@ -15,7 +15,6 @@ const TICKER_ITEMS = [
   'AI & Machine Learning',
   'Full-Stack Systems',
   'Python Tooling',
-  'Go Foundations',
   'Open Source',
   'Editorial Design Engineering',
 ];

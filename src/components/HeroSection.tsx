@@ -182,7 +182,7 @@ export function HeroSection({ istClock }: HeroSectionProps) {
       <div className="hero-meta-strip">
         <div className="hero-meta-facts">
           <span className="mono-label">FOCUS: AI/ML &amp; FULL-STACK</span>
-          <span className="mono-label">STACK: PYTHON · GO · WEB</span>
+          <span className="mono-label">STACK: PYTHON · WEB</span>
           <span className="mono-label">STATUS: LEARNING &amp; SHIPPING</span>
         </div>
 
