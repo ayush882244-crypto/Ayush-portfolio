@@ -169,11 +169,10 @@ export function HeroSection({ istClock }: HeroSectionProps) {
                 height={374}
                 loading="eager"
               />
-              <span className="portrait-stamp">FIG. 01</span>
             </div>
             <figcaption className="portrait-caption">
               <strong>{PROFILE.name}</strong>
-              <span>NST · AI/ML · 2026</span>
+              <span>NST · AI/ML</span>
             </figcaption>
           </motion.figure>
         </div>

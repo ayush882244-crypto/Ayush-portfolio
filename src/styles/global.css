@@ -802,20 +802,6 @@ button {
   transform: scale(1.03);
 }
 
-.portrait-stamp {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: var(--cobalt);
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  padding: 0.28rem 0.48rem;
-  text-transform: uppercase;
-}
-
 .portrait-caption {
   display: flex;
   justify-content: space-between;
