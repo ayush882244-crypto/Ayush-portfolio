@@ -1,6 +1,6 @@
 # Ayush Raj — Portfolio V2 (The Experimental Digital Engineer)
 
-Live URL: https://ayush882244-crypto.github.io/portfolio-v2/
+Live URL: https://ayush882244-crypto.github.io/Ayush-portfolio/
 
 Swiss International + Neo-Brutalist editorial developer portfolio built with React 19, TypeScript, Vite, and Framer Motion.
 
