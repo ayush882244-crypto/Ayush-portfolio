@@ -13,7 +13,7 @@ npm run build
 ```
 
 ## Featured Work
-- **01 SAATHI (साथी)** — Live AI civic problem-solving platform (`saathi-8b9bc.web.app`)
+- **01 SAATHI** — Live AI civic problem-solving platform (`saathi-8b9bc.web.app`)
 - **02 Newton's Lobby** — Official ETHGlobal Mumbai 2026 submission + Certificate of Participation
 - **03 LLM Pipeline Explorer** — Live interactive Tokenizer & 3D Plotly Embeddings visualizer (`/demos/llm-pipeline/`)
 - **04 LLM Playground** — Live client-side Groq API workbench with metrics & code export (`/demos/llm-playground/`)

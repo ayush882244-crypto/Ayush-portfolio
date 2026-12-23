@@ -19,7 +19,7 @@ const DIRECT_LINKS = [
   },
   {
     code: 'URL·03',
-    label: 'SAATHI (साथी)',
+    label: 'SAATHI',
     sub: 'saathi-8b9bc.web.app',
     url: PROFILE.saathiUrl,
   },

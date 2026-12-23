@@ -139,7 +139,7 @@ export const FEATURED_PROJECTS: ProjectCase[] = [
   {
     id: 'saathi',
     index: '01',
-    title: 'SAATHI (साथी)',
+    title: 'SAATHI',
     subtitle: 'AI-Powered Societal Problem Solving Platform',
     category: 'PRODUCT',
     accent: 'cobalt',
