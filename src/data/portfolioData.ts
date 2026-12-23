@@ -502,10 +502,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     accent: 'cobalt',
     items: [
       { name: 'Python', stage: 'Building', context: 'CLI logic, Pillow graphics, QR generation, Turtle geometry, coursework' },
-      { name: 'HTML & CSS', stage: 'Building', context: 'Semantic layouts, responsive editorial design, personal portfolio builds' },
       { name: 'Go', stage: 'Learning', context: 'Active practice & 5 open PRs (#35, #37, #38, #40, #41) to nst-org/exercism-go' },
-      { name: 'Shell / Bash', stage: 'Practicing', context: 'CLI pipes, permissions, arithmetic loops & number_converter.sh in digital-detective-8092' },
-      { name: 'JavaScript / TypeScript', stage: 'Exploring', context: 'Browser-based LLM Pipeline Explorer, LLM Playground (Groq API), and Portfolio V2' },
     ],
   },
   {
@@ -517,9 +514,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     items: [
       { name: 'Git & GitHub', stage: 'Practicing', context: 'Commits, branching, forks, and 5 scoped upstream PRs on nst-org/exercism-go' },
       { name: 'OS & Process Basics', stage: 'Practicing', context: 'IPOS model, program execution flow, process management notes' },
-      { name: 'Data Representation', stage: 'Practicing', context: 'Binary, decimal, hexadecimal conversions, ASCII & UTF-8 encoding' },
-      { name: 'Networking & DNS', stage: 'Learning', context: 'Fundamentals of how domains resolve and requests travel' },
-      { name: 'Python venv & Packages', stage: 'Building', context: 'Isolated environments, pip installs, requirements.txt hygiene' },
     ],
   },
   {
@@ -532,7 +526,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'AI & Machine Learning', stage: 'Learning', context: '1st-year B.Tech specialization, LLM Pipeline Explorer & Groq LLM Playground' },
       { name: 'Civic & Societal Web Apps', stage: 'Building', context: 'Live web experience with SAATHI community reporting platform' },
       { name: 'AI-Assisted Workflows', stage: 'Exploring', context: 'Studying quality gates, testing & structured review via vibe-engineering' },
-      { name: 'Full-Stack Web & Mobile', stage: 'Exploring', context: 'Architecture patterns connecting UI, data storage, and live services' },
       { name: 'Secure Identity Systems', stage: 'Exploring', context: "ETHGlobal Mumbai 2026 submission (Newton's Lobby) & verifiable trust ecosystems" },
     ],
   },
