@@ -7,39 +7,27 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const DIRECT_LINKS = [
   {
     code: 'URL·01',
-    label: 'LLM Pipeline Explorer',
-    sub: 'Tokenizer & 3D Embeddings (Live Demo)',
-    url: `${import.meta.env.BASE_URL}demos/llm-pipeline/`,
+    label: "★ Newton's Lobby — ETHGlobal Mumbai",
+    sub: 'ethglobal.com/showcase/newtons-lobby-d1rc8',
+    url: PROFILE.ethglobalUrl,
   },
   {
     code: 'URL·02',
-    label: 'LLM Playground',
-    sub: 'Groq API Workbench (Live Demo)',
-    url: `${import.meta.env.BASE_URL}demos/llm-playground/`,
-  },
-  {
-    code: 'URL·03',
     label: 'SAATHI',
     sub: 'saathi-8b9bc.web.app',
     url: PROFILE.saathiUrl,
   },
   {
+    code: 'URL·03',
+    label: 'LLM Pipeline Explorer',
+    sub: 'Tokenizer & 3D Embeddings (Live Demo)',
+    url: `${import.meta.env.BASE_URL}demos/llm-pipeline/`,
+  },
+  {
     code: 'URL·04',
-    label: "Newton's Lobby — ETHGlobal",
-    sub: 'ethglobal.com/showcase/newtons-lobby-d1rc8',
-    url: PROFILE.ethglobalUrl,
-  },
-  {
-    code: 'URL·05',
-    label: 'Digital Detective',
-    sub: 'github.com/ayush882244-crypto/digital-detective-8092',
-    url: 'https://github.com/ayush882244-crypto/digital-detective-8092',
-  },
-  {
-    code: 'URL·06',
-    label: 'System & AI — Go PRs',
-    sub: 'github.com/nst-org/exercism-go (PR #35, #37, #38, #40, #41)',
-    url: 'https://github.com/nst-org/exercism-go/pulls/ayush882244-crypto',
+    label: 'LLM Playground',
+    sub: 'Groq API Workbench (Live Demo)',
+    url: `${import.meta.env.BASE_URL}demos/llm-playground/`,
   },
 ];
 

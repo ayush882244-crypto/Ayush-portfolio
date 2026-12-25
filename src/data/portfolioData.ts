@@ -67,7 +67,7 @@ export interface LabEntry {
   code: string;
   title: string;
   domain: string;
-  status: 'ACTIVE' | 'ONGOING' | 'STUDY';
+  status: 'ACTIVE' | 'ONGOING' | 'STUDY' | 'FEATURED';
   description: string;
   artifacts: string[];
 }
@@ -137,37 +137,8 @@ export const ABOUT_PILLARS = [
 
 export const FEATURED_PROJECTS: ProjectCase[] = [
   {
-    id: 'saathi',
-    index: '01',
-    title: 'SAATHI',
-    subtitle: 'AI-Powered Societal Problem Solving Platform',
-    category: 'PRODUCT',
-    accent: 'cobalt',
-    year: '2026',
-    statusLabel: 'LIVE WEB APP',
-    summary:
-      'A civic-tech web platform built to simplify reporting community concerns — from damaged roads and broken streetlights to sanitation and local infrastructure.',
-    whatItDoes:
-      'SAATHI provides an accessible web entry point for citizens to report everyday civic and infrastructure issues (roads, streetlights, sanitation) and frames them within an AI-assisted societal problem-solving workflow.',
-    whyBuilt:
-      'Everyday civic issues often stall because reporting flows feel opaque or fragmented. SAATHI explores how clear web UX paired with AI-powered organization can reduce the friction of surfacing community problems.',
-    contribution:
-      'Featured primary technical project on Ayush Raj’s resume and deployed publicly on Firebase Hosting. (Built as a focused civic-tech platform exploration; no unverified user counts or impact claims are listed here.)',
-    implementationNotes: [
-      'Deployed live on Firebase Hosting (saathi-8b9bc.web.app) with Next.js App Router bundle architecture.',
-      'Designed around crisp light-surface readability and fast civic concern reporting.',
-      'Metadata and page structure explicitly target community categories: roads, streetlights, sanitation, and civic infrastructure.',
-    ],
-    stack: ['Next.js', 'React', 'Firebase Hosting', 'Tailwind CSS', 'AI Workflow Concept'],
-    links: [
-      { label: 'Visit Live Platform', url: 'https://saathi-8b9bc.web.app/', kind: 'live' },
-    ],
-    featured: true,
-    layoutVariant: 'hero-spread',
-  },
-  {
     id: 'newtons-lobby',
-    index: '02',
+    index: '01',
     title: "Newton's Lobby",
     subtitle: 'ETHGlobal Mumbai 2026 Official Hackathon Submission',
     category: 'PRODUCT',
@@ -195,6 +166,35 @@ export const FEATURED_PROJECTS: ProjectCase[] = [
     certificateImage: `${import.meta.env.BASE_URL}assets/ethglobal-mumbai-2026.jpg`,
     featured: true,
     layoutVariant: 'split-visual',
+  },
+  {
+    id: 'saathi',
+    index: '02',
+    title: 'SAATHI',
+    subtitle: 'AI-Powered Societal Problem Solving Platform',
+    category: 'PRODUCT',
+    accent: 'cobalt',
+    year: '2026',
+    statusLabel: 'LIVE WEB APP',
+    summary:
+      'A civic-tech web platform built to simplify reporting community concerns — from damaged roads and broken streetlights to sanitation and local infrastructure.',
+    whatItDoes:
+      'SAATHI provides an accessible web entry point for citizens to report everyday civic and infrastructure issues (roads, streetlights, sanitation) and frames them within an AI-assisted societal problem-solving workflow.',
+    whyBuilt:
+      'Everyday civic issues often stall because reporting flows feel opaque or fragmented. SAATHI explores how clear web UX paired with AI-powered organization can reduce the friction of surfacing community problems.',
+    contribution:
+      'Featured primary technical project on Ayush Raj’s resume and deployed publicly on Firebase Hosting. (Built as a focused civic-tech platform exploration; no unverified user counts or impact claims are listed here.)',
+    implementationNotes: [
+      'Deployed live on Firebase Hosting (saathi-8b9bc.web.app) with Next.js App Router bundle architecture.',
+      'Designed around crisp light-surface readability and fast civic concern reporting.',
+      'Metadata and page structure explicitly target community categories: roads, streetlights, sanitation, and civic infrastructure.',
+    ],
+    stack: ['Next.js', 'React', 'Firebase Hosting', 'Tailwind CSS', 'AI Workflow Concept'],
+    links: [
+      { label: 'Visit Live Platform', url: 'https://saathi-8b9bc.web.app/', kind: 'live' },
+    ],
+    featured: true,
+    layoutVariant: 'hero-spread',
   },
   {
     id: 'llm-pipeline',
@@ -502,7 +502,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     accent: 'cobalt',
     items: [
       { name: 'Python', stage: 'Building', context: 'CLI logic, Pillow graphics, QR generation, Turtle geometry, coursework' },
-      { name: 'Go', stage: 'Learning', context: 'Active practice & 5 open PRs (#35, #37, #38, #40, #41) to nst-org/exercism-go' },
+      { name: 'Go', stage: 'Learning', context: 'Active practice with Go language fundamentals and structured exercises' },
     ],
   },
   {
@@ -512,7 +512,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     tagline: 'How code moves from a local editor to versioned, networked software.',
     accent: 'vermilion',
     items: [
-      { name: 'Git & GitHub', stage: 'Practicing', context: 'Commits, branching, forks, and 5 scoped upstream PRs on nst-org/exercism-go' },
+      { name: 'Git & GitHub', stage: 'Practicing', context: 'Commits, branching, forks, and open-source collaboration workflows' },
       { name: 'OS & Process Basics', stage: 'Practicing', context: 'IPOS model, program execution flow, process management notes' },
     ],
   },
@@ -543,24 +543,24 @@ export const LAB_ENTRIES: LabEntry[] = [
     artifacts: ['LLM Pipeline', 'LLM Playground', 'SAATHI AI Platform'],
   },
   {
-    id: 'lab-visual-python',
+    id: 'lab-eth',
     code: 'EXP·02',
-    title: 'Programmatic Graphics & Creative Coding',
+    title: 'ETHGlobal Mumbai & Web3 Systems',
+    domain: 'Hackathon Highlight',
+    status: 'FEATURED',
+    description:
+      "Participated in ETHGlobal Mumbai (Nov 5–7, 2026) and submitted Newton's Lobby — exploring decentralized infrastructure bridging physical locations and the digital economy.",
+    artifacts: ["Newton's Lobby", 'ETHGlobal Showcase', 'Verified Certificate'],
+  },
+  {
+    id: 'lab-visual-python',
+    code: 'EXP·03',
+    title: 'Creative Coding & Interfaces',
     domain: 'Visual Code',
     status: 'ACTIVE',
     description:
-      'Turning scripts into visual artifacts — from Pillow image synthesis and QR encoding in Ayush-8092 to geometric Turtle drawings and this editorial CSS/SVG interface.',
-    artifacts: ['Pillow + qrcode', 'Turtle Geometry', 'Swiss SVG Systems'],
-  },
-  {
-    id: 'lab-systems',
-    code: 'EXP·03',
-    title: 'First-Principles Systems & Go',
-    domain: 'Software Foundations',
-    status: 'ONGOING',
-    description:
-      'Sharpening low-level clarity through the 9-mission Digital Detective log alongside hands-on Go language exercises in the forked Exercism track.',
-    artifacts: ['coder_ayush-8092', 'S250 PR #35–#41', 'digital-detective-8092'],
+      'Exploring expressive typography, Swiss grid systems, custom inline SVG diagrams, and tactile motion engineering for clear digital products.',
+    artifacts: ['Swiss SVG Systems', 'Editorial Typography', 'Framer Motion'],
   },
   {
     id: 'lab-oss',
@@ -569,7 +569,7 @@ export const LAB_ENTRIES: LabEntry[] = [
     domain: 'Collaboration',
     status: 'STUDY',
     description:
-      'Practicing clean PR hygiene, documentation, and collaborative habits via DevForge and community repos — while exploring editorial frontend design systems.',
-    artifacts: ['workbook (10 PR)', 'dev-sena', 'Portfolio V2'],
+      'Practicing clean collaboration habits, documentation, and product design systems across community repositories and personal builds.',
+    artifacts: ['dev-sena', 'vibe-engineering', 'Portfolio V2'],
   },
 ];

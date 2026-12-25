@@ -2,11 +2,9 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, FileText, Globe, Maximize2, X } from 'lucide-react';
 import {
-  DIGITAL_DETECTIVE_MISSIONS,
   FEATURED_PROJECTS,
   OPEN_SOURCE_FORKS,
   PROFILE,
-  SYSTEM_AI_PRS,
   type ProjectCase,
 } from '../data/portfolioData';
 
@@ -16,87 +14,14 @@ interface WorkSectionProps {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-type FilterKey = 'ALL' | 'PRODUCT' | 'AI_TOOLS' | 'ORIGINAL' | 'FOUNDATIONS' | 'CONTRIBUTIONS' | 'FORKS';
+type FilterKey = 'ALL' | 'HACKATHON' | 'PRODUCT' | 'AI_TOOLS' | 'FORKS';
 const FILTERS: { key: FilterKey; label: string }[] = [
   { key: 'ALL', label: 'All Work' },
+  { key: 'HACKATHON', label: 'ETHGlobal Mumbai' },
   { key: 'PRODUCT', label: 'Live Product' },
   { key: 'AI_TOOLS', label: 'AI / LLM Demos' },
-  { key: 'ORIGINAL', label: 'Original Builds' },
-  { key: 'CONTRIBUTIONS', label: 'System & AI PRs' },
-  { key: 'FOUNDATIONS', label: 'Systems Log' },
   { key: 'FORKS', label: 'OS Forks' },
 ];
-
-const PYTHON_MODULES = [
-  {
-    id: 'pillow',
-    label: 'v0_1_pillow',
-    title: 'v0_1_pillow.py — Canvas Synthesis',
-    desc: 'Generates a crisp raster banner via Pillow with explicit font rendering and script-relative output (pillow_output.png).',
-    svgType: 'pillow' as const,
-  },
-  {
-    id: 'qrcode',
-    label: 'v0_2_qrcode',
-    title: 'v0_2_qrcode.py — Repo QR Matrix',
-    desc: 'Encodes the GitHub repository URL into a high-contrast scannable QR image using qrcode backed by Pillow.',
-    svgType: 'qr' as const,
-  },
-  {
-    id: 'combined',
-    label: 'v0_3_combined',
-    title: 'v0_3_combined.py — Composite Poster',
-    desc: 'Merges the generated QR matrix and caption text into one clean card (combined_output.png), orchestrated via run_all.py.',
-    svgType: 'combined' as const,
-  },
-];
-
-function PythonModuleSvg({ type }: { type: 'pillow' | 'qr' | 'combined' }) {
-  if (type === 'pillow') {
-    return (
-      <svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true">
-        <rect x="2" y="2" width="92" height="92" fill="#FAF8F3" stroke="#111110" strokeWidth="2" />
-        <rect x="12" y="14" width="72" height="44" fill="#143BFF" />
-        <circle cx="32" cy="34" r="10" fill="#E84A27" />
-        <polygon points="48,50 62,24 76,50" fill="#FAF8F3" />
-        <rect x="12" y="68" width="48" height="6" fill="#111110" />
-        <rect x="12" y="79" width="32" height="4" fill="#5D5B55" />
-      </svg>
-    );
-  }
-  if (type === 'qr') {
-    return (
-      <svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true">
-        <rect x="2" y="2" width="92" height="92" fill="#FAF8F3" stroke="#111110" strokeWidth="2" />
-        <rect x="12" y="12" width="24" height="24" stroke="#111110" strokeWidth="5" fill="none" />
-        <rect x="19" y="19" width="10" height="10" fill="#111110" />
-        <rect x="60" y="12" width="24" height="24" stroke="#111110" strokeWidth="5" fill="none" />
-        <rect x="67" y="19" width="10" height="10" fill="#111110" />
-        <rect x="12" y="60" width="24" height="24" stroke="#111110" strokeWidth="5" fill="none" />
-        <rect x="19" y="67" width="10" height="10" fill="#111110" />
-        <rect x="44" y="14" width="8" height="8" fill="#111110" />
-        <rect x="44" y="30" width="8" height="8" fill="#143BFF" />
-        <rect x="44" y="46" width="12" height="12" fill="#E84A27" />
-        <rect x="64" y="46" width="8" height="8" fill="#111110" />
-        <rect x="76" y="46" width="8" height="16" fill="#111110" />
-        <rect x="46" y="68" width="16" height="8" fill="#111110" />
-        <rect x="68" y="68" width="16" height="16" fill="#111110" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true">
-      <rect x="2" y="2" width="92" height="92" fill="#FAF8F3" stroke="#111110" strokeWidth="2" />
-      <rect x="16" y="10" width="64" height="54" fill="#111110" />
-      <rect x="22" y="16" width="18" height="18" fill="#FAF8F3" />
-      <rect x="56" y="16" width="18" height="18" fill="#FAF8F3" />
-      <rect x="42" y="38" width="12" height="12" fill="#E84A27" />
-      <rect x="22" y="40" width="14" height="14" fill="#143BFF" />
-      <rect x="16" y="72" width="64" height="6" fill="#111110" />
-      <rect x="26" y="82" width="44" height="4" fill="#E84A27" />
-    </svg>
-  );
-}
 
 function SaathiCivicGraphic() {
   return (
@@ -135,8 +60,6 @@ function SaathiCivicGraphic() {
 
 export function WorkSection({ onSelectProject }: WorkSectionProps) {
   const [filter, setFilter] = useState<FilterKey>('ALL');
-  const [activePyModule, setActivePyModule] = useState(PYTHON_MODULES[0].id);
-  const [decimalInput, setDecimalInput] = useState('42');
   const [certLightboxOpen, setCertLightboxOpen] = useState(false);
 
   useEffect(() => {
@@ -148,39 +71,22 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
     return () => window.removeEventListener('keydown', onKey);
   }, [certLightboxOpen]);
 
-  const parsedDec = /^\d+$/.test(decimalInput.trim())
-    ? Math.min(Number(decimalInput.trim()), 999999999)
-    : null;
-  const binOut = parsedDec !== null && parsedDec > 0 ? parsedDec.toString(2) : '—';
-  const hexOut = parsedDec !== null && parsedDec > 0 ? parsedDec.toString(16) : '—';
-
-  const saathi = FEATURED_PROJECTS[0];
-  const newtonsLobby = FEATURED_PROJECTS[1];
+  const newtonsLobby = FEATURED_PROJECTS[0];
+  const saathi = FEATURED_PROJECTS[1];
   const llmPipeline = FEATURED_PROJECTS[2];
   const llmPlayground = FEATURED_PROJECTS[3];
-  const ayush8092 = FEATURED_PROJECTS[4];
-  const detective = FEATURED_PROJECTS[5];
-  const systemAi = FEATURED_PROJECTS[6];
-  const guessing = FEATURED_PROJECTS[7];
 
+  const showNewtonsLobby = filter === 'ALL' || filter === 'HACKATHON' || filter === 'PRODUCT';
   const showSaathi = filter === 'ALL' || filter === 'PRODUCT';
-  const showNewtonsLobby = filter === 'ALL' || filter === 'PRODUCT';
   const showLlmTools = filter === 'ALL' || filter === 'AI_TOOLS';
-  const showAyush8092 = filter === 'ALL' || filter === 'ORIGINAL';
-  const showDetective = filter === 'ALL' || filter === 'FOUNDATIONS';
-  const showSystemAi = filter === 'ALL' || filter === 'CONTRIBUTIONS';
-  const showGuessing = filter === 'ALL' || filter === 'ORIGINAL';
   const showForks = filter === 'ALL' || filter === 'FORKS';
-
-  const currentPy =
-    PYTHON_MODULES.find((m) => m.id === activePyModule) ?? PYTHON_MODULES[0];
 
   return (
     <section id="work" className="work-section" aria-labelledby="work-heading">
       <div className="section-header-strip">
         <span className="section-num-badge vermilion">03</span>
         <span className="mono-label">Selected Work — Case Studies &amp; Public Archive</span>
-        <span className="mono-label strip-right">8 CASE STUDIES · 2 LIVE DEMOS · 5 PRS</span>
+        <span className="mono-label strip-right">4 CASE STUDIES · ETHGLOBAL MUMBAI · 2 LIVE DEMOS</span>
       </div>
 
       <div className="work-intro">
@@ -212,70 +118,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
         </div>
       </div>
 
-      {/* CASE 01: Full-Width Hero Spread (SAATHI — Cobalt) */}
-      {showSaathi && (
-        <motion.article
-          className="case-hero-spread"
-          initial={{ y: 20 }}
-          whileInView={{ y: 0 }}
-          viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.45, ease: EASE }}
-        >
-          <div className="case-visual-panel cobalt">
-            <SaathiCivicGraphic />
-          </div>
-
-          <div className="case-content-panel">
-            <div>
-              <div className="case-meta-top">
-                <span className="case-index-big">{saathi.index}</span>
-                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
-                  <span className="case-status-pill cobalt">{saathi.statusLabel}</span>
-                  <span className="case-status-pill">{saathi.year}</span>
-                </div>
-              </div>
-
-              <div style={{ marginTop: '1.25rem' }}>
-                <h3 className="case-title">{saathi.title}</h3>
-                <p className="case-subtitle">{saathi.subtitle}</p>
-              </div>
-
-              <p className="case-summary" style={{ marginTop: '1rem' }}>
-                {saathi.summary}
-              </p>
-
-              <div className="stack-tag-row" style={{ marginTop: '1.15rem' }}>
-                {saathi.stack.map((t) => (
-                  <span key={t} className="stack-tag">{t}</span>
-                ))}
-              </div>
-            </div>
-
-            <div className="case-actions">
-              <a
-                href={saathi.links[0].url}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-primary"
-              >
-                <Globe size={15} />
-                <span>Open Live Site</span>
-                <ArrowUpRight size={15} />
-              </a>
-              <button
-                type="button"
-                className="btn-secondary"
-                onClick={() => onSelectProject(saathi)}
-              >
-                <FileText size={15} />
-                <span>Case Breakdown</span>
-              </button>
-            </div>
-          </div>
-        </motion.article>
-      )}
-
-      {/* CASE 02: ETHGlobal Mumbai 2026 — Newton's Lobby + Verified Certificate */}
+      {/* CASE 01: Highlighted — ETHGlobal Mumbai 2026 (Newton's Lobby + Verified Certificate) */}
       {showNewtonsLobby && (
         <motion.article
           className="case-eth-spread"
@@ -284,6 +127,11 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.45, ease: EASE }}
         >
+          <div className="eth-highlight-banner">
+            <strong>★ FEATURED HACKATHON HIGHLIGHT — ETHGLOBAL MUMBAI 2026</strong>
+            <span>VERIFIED CERTIFICATE · NOV 5–7, 2026</span>
+          </div>
+
           <div className="case-content-panel">
             <div>
               <div className="case-meta-top">
@@ -363,6 +211,69 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                 <span className="mono-label">NOV 5–7, 2026</span>
               </div>
             </button>
+          </div>
+        </motion.article>
+      )}
+
+      {/* CASE 02: Full-Width Hero Spread (SAATHI — Cobalt) */}
+      {showSaathi && (
+        <motion.article
+          className="case-hero-spread"
+          initial={{ y: 20 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.45, ease: EASE }}
+        >
+          <div className="case-visual-panel cobalt">
+            <SaathiCivicGraphic />
+          </div>
+
+          <div className="case-content-panel">
+            <div>
+              <div className="case-meta-top">
+                <span className="case-index-big">{saathi.index}</span>
+                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+                  <span className="case-status-pill cobalt">{saathi.statusLabel}</span>
+                  <span className="case-status-pill">{saathi.year}</span>
+                </div>
+              </div>
+
+              <div style={{ marginTop: '1.25rem' }}>
+                <h3 className="case-title">{saathi.title}</h3>
+                <p className="case-subtitle">{saathi.subtitle}</p>
+              </div>
+
+              <p className="case-summary" style={{ marginTop: '1rem' }}>
+                {saathi.summary}
+              </p>
+
+              <div className="stack-tag-row" style={{ marginTop: '1.15rem' }}>
+                {saathi.stack.map((t) => (
+                  <span key={t} className="stack-tag">{t}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="case-actions">
+              <a
+                href={saathi.links[0].url}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary"
+              >
+                <Globe size={15} />
+                <span>Open Live Site</span>
+                <ArrowUpRight size={15} />
+              </a>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => onSelectProject(saathi)}
+              >
+                <FileText size={15} />
+                <span>Case Breakdown</span>
+              </button>
+            </div>
           </div>
         </motion.article>
       )}
@@ -533,354 +444,16 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
         </div>
       )}
 
-      {/* CASE 05: Reversed Split Visual (Ayush-8092 — Vermilion + Interactive Module Switcher) */}
-      {showAyush8092 && (
-        <motion.article
-          className="case-split-reversed"
-          initial={{ y: 20 }}
-          whileInView={{ y: 0 }}
-          viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.45, ease: EASE }}
-        >
-          <div className="case-content-panel">
-            <div>
-              <div className="case-meta-top">
-                <span className="case-index-big">{ayush8092.index}</span>
-                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
-                  <span className="case-status-pill vermilion">{ayush8092.statusLabel}</span>
-                  <span className="case-status-pill">PYTHON</span>
-                </div>
-              </div>
-
-              <div style={{ marginTop: '1.25rem' }}>
-                <h3 className="case-title">{ayush8092.title}</h3>
-                <p className="case-subtitle">{ayush8092.subtitle}</p>
-              </div>
-
-              <p className="case-summary" style={{ marginTop: '1rem' }}>
-                {ayush8092.summary}
-              </p>
-
-              <div className="stack-tag-row" style={{ marginTop: '1.15rem' }}>
-                {ayush8092.stack.map((t) => (
-                  <span key={t} className="stack-tag">{t}</span>
-                ))}
-              </div>
-            </div>
-
-            <div className="case-actions">
-              <a
-                href={ayush8092.links[0].url}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-primary"
-              >
-                <span>GitHub Repo</span>
-                <ArrowUpRight size={15} />
-              </a>
-              <button
-                type="button"
-                className="btn-secondary"
-                onClick={() => onSelectProject(ayush8092)}
-              >
-                <FileText size={15} />
-                <span>Case Breakdown</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="case-visual-panel vermilion">
-            <div className="py-module-board">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', letterSpacing: '0.1em' }}>
-                  INTERACTIVE MODULE PREVIEW
-                </span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', opacity: 0.85 }}>
-                  run_all.py
-                </span>
-              </div>
-
-              <div className="py-module-tabs" role="tablist" aria-label="Ayush-8092 Python modules">
-                {PYTHON_MODULES.map((mod) => (
-                  <button
-                    key={mod.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={activePyModule === mod.id}
-                    className={`py-module-tab ${activePyModule === mod.id ? 'is-active' : ''}`}
-                    onClick={() => setActivePyModule(mod.id)}
-                  >
-                    {mod.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="py-module-preview">
-                <PythonModuleSvg type={currentPy.svgType} />
-                <div className="py-module-caption">
-                  <h4>{currentPy.title}</h4>
-                  <p>{currentPy.desc}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.article>
-      )}
-
-      {/* CASE 03: Horizontal Band (Digital Detective — Ink + 9-Mission Grid) */}
-      {showDetective && (
-        <motion.article
-          className="case-horizontal-band"
-          initial={{ y: 20 }}
-          whileInView={{ y: 0 }}
-          viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.45, ease: EASE }}
-        >
-          <div className="case-visual-panel ink" style={{ flexDirection: 'column', gap: '1rem', alignItems: 'stretch' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span className="mono-label" style={{ color: 'rgba(244,239,230,0.75)' }}>
-                9-MISSION ARCHITECTURE
-              </span>
-              <span className="mono-label" style={{ color: 'var(--vermilion)' }}>
-                M00 → M08
-              </span>
-            </div>
-            <div className="mission-grid-visual">
-              {DIGITAL_DETECTIVE_MISSIONS.map((m) => (
-                <div key={m.code} className="mission-tile">
-                  <span>{m.code}</span>
-                  <strong>{m.label}</strong>
-                </div>
-              ))}
-            </div>
-
-            <div className="m05-converter" aria-label="Interactive mirror of Mission 05 number converter">
-              <div className="m05-converter-head">
-                <span className="mono-label" style={{ color: 'rgba(244,239,230,0.7)' }}>
-                  M05 · number_converter.sh
-                </span>
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  value={decimalInput}
-                  onChange={(e) => setDecimalInput(e.target.value.replace(/[^\d]/g, '').slice(0, 9))}
-                  placeholder="42"
-                  aria-label="Positive decimal integer"
-                  className="m05-input"
-                />
-              </div>
-              <div className="m05-outputs">
-                <div className="m05-out-box">
-                  <span>BIN</span>
-                  <code>{binOut}</code>
-                </div>
-                <div className="m05-out-box">
-                  <span>HEX</span>
-                  <code>{hexOut}</code>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="case-content-panel">
-            <div>
-              <div className="case-meta-top">
-                <span className="case-index-big">{detective.index}</span>
-                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
-                  <span className="case-status-pill">{detective.statusLabel}</span>
-                  <span className="case-status-pill">CS FOUNDATIONS</span>
-                </div>
-              </div>
-
-              <div style={{ marginTop: '1.25rem' }}>
-                <h3 className="case-title">{detective.title}</h3>
-                <p className="case-subtitle">{detective.subtitle}</p>
-              </div>
-
-              <p className="case-summary" style={{ marginTop: '1rem' }}>
-                {detective.summary}
-              </p>
-
-              <div className="stack-tag-row" style={{ marginTop: '1.15rem' }}>
-                {detective.stack.map((t) => (
-                  <span key={t} className="stack-tag">{t}</span>
-                ))}
-              </div>
-            </div>
-
-            <div className="case-actions">
-              <a
-                href={detective.links[0].url}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-primary"
-              >
-                <span>GitHub Repo</span>
-                <ArrowUpRight size={15} />
-              </a>
-              <button
-                type="button"
-                className="btn-secondary"
-                onClick={() => onSelectProject(detective)}
-              >
-                <FileText size={15} />
-                <span>Case Breakdown</span>
-              </button>
-            </div>
-          </div>
-        </motion.article>
-      )}
-
-      {/* CASE 04: System & AI — Open-Source Go PR Ledger (nst-org/exercism-go) */}
-      {showSystemAi && (
-        <motion.article
-          className="case-pr-band"
-          initial={{ y: 20 }}
-          whileInView={{ y: 0 }}
-          viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.45, ease: EASE }}
-        >
-          <div className="case-pr-header">
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.85rem' }}>
-                <span className="case-index-big">{systemAi.index}</span>
-                <span className="case-status-pill cobalt">{systemAi.statusLabel}</span>
-                <span className="case-status-pill">S250 · GO</span>
-                <span className="mono-label" style={{ color: 'var(--ink-soft)' }}>+208 / −5 LINES</span>
-              </div>
-              <h3 className="case-title">{systemAi.title}</h3>
-              <p className="case-subtitle">{systemAi.subtitle}</p>
-              <p className="case-summary" style={{ marginTop: '0.85rem' }}>
-                {systemAi.summary}
-              </p>
-            </div>
-
-            <div className="case-actions" style={{ alignItems: 'flex-start' }}>
-              <a
-                href="https://github.com/nst-org/exercism-go/pulls/ayush882244-crypto"
-                target="_blank"
-                rel="noreferrer"
-                className="btn-primary"
-              >
-                <span>All My PRs</span>
-                <ArrowUpRight size={15} />
-              </a>
-              <button
-                type="button"
-                className="btn-secondary"
-                onClick={() => onSelectProject(systemAi)}
-              >
-                <FileText size={15} />
-                <span>Case Breakdown</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="pr-ledger" role="list" aria-label="Pull requests to nst-org/exercism-go">
-            {SYSTEM_AI_PRS.map((pr) => (
-              <a
-                key={pr.number}
-                href={pr.url}
-                target="_blank"
-                rel="noreferrer"
-                className="pr-ledger-row"
-                role="listitem"
-              >
-                <div className="pr-row-code">
-                  <span className="pr-task-code">{pr.taskCode}</span>
-                  <span className="mono-label">PR #{pr.number}</span>
-                </div>
-
-                <div className="pr-row-main">
-                  <strong>{pr.title}</strong>
-                  <span className="pr-row-files">{pr.files.join(' · ')}</span>
-                </div>
-
-                <div className="pr-row-meta">
-                  <span className="pr-diff-badge">
-                    <b>+{pr.additions}</b> / <i>−{pr.deletions}</i>
-                  </span>
-                  <span className="pr-state-pill">{pr.state}</span>
-                  <span className="mono-label pr-date">{pr.date}</span>
-                  <span className="pr-row-arrow" aria-hidden="true">
-                    <ArrowUpRight size={15} />
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </motion.article>
-      )}
-
-      {/* CASE 05 + Open-Source Forks Double Spread */}
-      {(showGuessing || showForks) && (
-        <div
-          className="case-bottom-spread"
-          style={
-            !(showGuessing && showForks)
-              ? { gridTemplateColumns: '1fr' }
-              : undefined
-          }
-        >
-          {showGuessing && (
-            <motion.article
-              className="case-compact-card"
-              style={!showForks ? { borderRight: 'none' } : undefined}
-              initial={{ y: 18 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 0.45, ease: EASE }}
-            >
-              <div>
-                <div className="case-meta-top">
-                  <span className="case-index-big">{guessing.index}</span>
-                  <span className="case-status-pill vermilion">FIRST BUILD</span>
-                </div>
-                <div style={{ marginTop: '1.2rem' }}>
-                  <h3 className="case-title" style={{ fontSize: 'clamp(2.4rem, 4vw, 3.6rem)' }}>
-                    {guessing.title}
-                  </h3>
-                  <p className="case-subtitle">{guessing.subtitle}</p>
-                </div>
-                <p className="case-summary" style={{ marginTop: '0.9rem' }}>
-                  {guessing.summary}
-                </p>
-                <div className="stack-tag-row" style={{ marginTop: '1.1rem' }}>
-                  {guessing.stack.map((t) => (
-                    <span key={t} className="stack-tag">{t}</span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="case-actions">
-                <a
-                  href={guessing.links[0].url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-primary"
-                >
-                  <span>GitHub Repo</span>
-                  <ArrowUpRight size={15} />
-                </a>
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={() => onSelectProject(guessing)}
-                >
-                  <span>Details</span>
-                </button>
-              </div>
-            </motion.article>
-          )}
-
-          {showForks && (
-            <motion.div
-              className="forks-archive"
-              initial={{ y: 18 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true, amount: 'some' }}
-              transition={{ duration: 0.45, delay: 0.04, ease: EASE }}
-            >
+      {/* Open-Source Forks Archive */}
+      {showForks && (
+        <div className="case-bottom-spread" style={{ gridTemplateColumns: '1fr' }}>
+          <motion.div
+            className="forks-archive"
+            initial={{ y: 18 }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.45, delay: 0.04, ease: EASE }}
+          >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '1rem', flexWrap: 'wrap' }}>
                 <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 3.4vw, 2.8rem)', fontWeight: 900, textTransform: 'uppercase', lineHeight: 0.9 }}>
                   Open-Source <span className="serif-italic" style={{ color: 'var(--cobalt)' }}>Forks</span>
@@ -913,7 +486,6 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                 ))}
               </div>
             </motion.div>
-          )}
         </div>
       )}
       <AnimatePresence>
