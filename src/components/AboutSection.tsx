@@ -1,101 +1,87 @@
-import { motion } from 'framer-motion';
-import { ABOUT_PILLARS, PROFILE } from '../data/portfolioData';
+import { PROFILE } from '../data/portfolioData';
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const JOURNEY = [
+  {
+    index: '01',
+    title: 'Strong Fundamentals First',
+    desc: 'Studying Computer Science & AI/ML at Newton School of Technology with a focus on real understanding over surface shortcuts.',
+    current: false,
+  },
+  {
+    index: '02',
+    title: 'Build & Ship in Public',
+    desc: 'Publishing real projects openly — from SAATHI civic web tooling to standalone browser LLM visualizers.',
+    current: false,
+  },
+  {
+    index: '03',
+    title: 'Hackathon Execution — ETHGlobal Mumbai',
+    desc: "Participated in ETHGlobal Mumbai (Nov 5–7, 2026) and submitted Newton's Lobby to test ideas under real constraints.",
+    current: true,
+  },
+  {
+    index: '04',
+    title: 'Honest Documentation',
+    desc: 'Clearly separating original builds from community forks and avoiding fabricated metrics or mastery claims.',
+    current: false,
+  },
+];
 
 export function AboutSection() {
   return (
-    <section id="about" className="about-section" aria-labelledby="about-heading">
-      <div className="section-header-strip">
-        <span className="section-num-badge">02</span>
-        <span className="mono-label">About — The Person Behind the Code</span>
-        <span className="mono-label strip-right">FIRST PRINCIPLES / 2026</span>
-      </div>
+    <section id="about" className="editorial-section section-wrap" aria-labelledby="about-heading">
+      <div className="about-split">
+        <div>
+          <p className="section-eyebrow">03 / About</p>
+          <h2 id="about-heading" className="section-heading">
+            The person <span className="serif-amber">behind.</span>
+          </h2>
 
-      <div className="about-layout">
-        <div className="about-index-col">
-          <motion.div
-            initial={{ y: 16 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.45, ease: EASE }}
-          >
-            <div className="oversized-num cobalt" aria-hidden="true">02</div>
-            <p className="mono-label" style={{ marginTop: '0.6rem' }}>
-              Profile Specification
-            </p>
-          </motion.div>
-
-          <motion.aside
-            className="edu-spec-card"
-            aria-label="Education and identity facts"
-            initial={{ y: 16 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.45, delay: 0.05, ease: EASE }}
-          >
-            <div className="edu-spec-row">
-              <span className="mono-label">Degree</span>
-              <strong>{PROFILE.degree}</strong>
+          <div className="about-meta-list">
+            <div className="about-meta-row">
+              <span>Education</span>
+              <strong>B.Tech CS (AI &amp; ML), Year 01</strong>
             </div>
-            <div className="edu-spec-row">
-              <span className="mono-label">Institution</span>
-              <strong>{PROFILE.institution} ({PROFILE.year})</strong>
+            <div className="about-meta-row">
+              <span>University</span>
+              <strong>Newton School of Technology</strong>
             </div>
-            <div className="edu-spec-row">
-              <span className="mono-label">Specialization</span>
-              <strong>{PROFILE.specialization}</strong>
-            </div>
-            <div className="edu-spec-row">
-              <span className="mono-label">Base</span>
+            <div className="about-meta-row">
+              <span>Location</span>
               <strong>{PROFILE.location}</strong>
             </div>
-            <div className="edu-spec-row">
-              <span className="mono-label">Hackathon</span>
-              <strong>ETHGlobal Mumbai · Nov 2026</strong>
+            <div className="about-meta-row">
+              <span>Hackathon</span>
+              <strong style={{ color: 'var(--accent-amber)' }}>ETHGlobal Mumbai · Nov 2026</strong>
             </div>
-          </motion.aside>
+          </div>
         </div>
 
-        <div className="about-body-col">
-          <motion.h2
-            id="about-heading"
-            className="about-lead"
-            initial={{ y: 18 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.48, ease: EASE }}
-          >
-            Learning from <em>first principles.</em> Building things that actually hold up.
-          </motion.h2>
+        <div>
+          <p className="about-lead">
+            I&apos;m early in my engineering journey — building durable{' '}
+            <span className="serif-amber">foundations</span> in AI, software systems, and useful web products.
+          </p>
+          <p className="about-body">
+            Rather than pretending to be a veteran expert, I document what I actually practice,
+            build clean tools to understand how modern LLMs and web apps work, and collaborate
+            openly on GitHub.
+          </p>
 
-          <motion.div
-            className="about-copy-grid"
-            initial={{ y: 16 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.45, delay: 0.05, ease: EASE }}
-          >
-            {PROFILE.aboutParagraphs.map((para, idx) => (
-              <p key={idx}>{para}</p>
+          <div className="principle-list">
+            {JOURNEY.map((step) => (
+              <div
+                key={step.index}
+                className={`principle-row ${step.current ? 'is-current' : ''}`}
+              >
+                <span className="principle-idx">{step.index}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.desc}</p>
+                </div>
+              </div>
             ))}
-          </motion.div>
-
-          <motion.div
-            className="about-pillars"
-            initial={{ y: 18 }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, amount: 'some' }}
-            transition={{ duration: 0.45, delay: 0.08, ease: EASE }}
-          >
-            {ABOUT_PILLARS.map((pillar) => (
-              <article key={pillar.index} className="pillar-cell">
-                <span className="pillar-num">P.{pillar.index}</span>
-                <h3>{pillar.title}</h3>
-                <p>{pillar.body}</p>
-              </article>
-            ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -109,12 +109,12 @@ export const PROFILE = {
 } as const;
 
 export const NAV_SECTIONS = [
-  { id: 'hero', number: '01', label: 'Index' },
-  { id: 'about', number: '02', label: 'About' },
-  { id: 'work', number: '03', label: 'Work' },
-  { id: 'skills', number: '04', label: 'Stack' },
-  { id: 'lab', number: '05', label: 'Lab' },
-  { id: 'contact', number: '06', label: 'Contact' },
+  { id: 'hero', index: '00', label: 'Home' },
+  { id: 'work', index: '01', label: 'Work' },
+  { id: 'skills', index: '02', label: 'Skills' },
+  { id: 'about', index: '03', label: 'About' },
+  { id: 'lab', index: '04', label: 'Lab' },
+  { id: 'contact', index: '05', label: 'Contact' },
 ] as const;
 
 export const ABOUT_PILLARS = [

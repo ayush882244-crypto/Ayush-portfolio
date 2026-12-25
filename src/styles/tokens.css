@@ -1,39 +1,38 @@
 :root {
-  /* Core Palette — Swiss International + Neo-Brutalist Editorial */
-  --bg-ivory: #f4efe6;
-  --bg-paper: #faf8f3;
-  --bg-sand: #eae2d3;
-  --ink: #111110;
-  --ink-soft: #3c3b37;
-  --ink-muted: #5d5b55;
-  --cobalt: #143bff;
-  --cobalt-deep: #0b26b3;
-  --vermilion: #e84a27;
-  --vermilion-deep: #c33516;
-  --rule: #181816;
-  --rule-soft: rgba(17, 17, 16, 0.16);
-  --rule-light: rgba(244, 239, 230, 0.18);
+  /* Obsidian Amber Editorial Palette */
+  --bg-ground: #070707;
+  --bg-surface: #0d0d0c;
+  --bg-card: #0b0b0a;
+  --bg-elevated: #14130f;
+  --bg-pill: #151411;
+  --bg-pill-hover: #1e1c16;
+  --bg-tag: #191815;
+
+  --ink-primary: #d5d1c7;
+  --ink-bright: #eae6dc;
+  --ink-copy: #c5c1b7;
+  --ink-soft: #b4b0a6;
+  --ink-dim: #9b978e;
+  --ink-muted: #7e7a72;
+  --ink-faint: #4c4a44;
+
+  --fill-cream: #fffaeb;
+  --accent-amber: #ffd900;
+  --accent-amber-soft: rgba(255, 217, 0, 0.05);
+  --accent-amber-hover: rgba(255, 217, 0, 0.035);
+  --emerald: #34d399;
+
+  --border-dashed: rgba(213, 209, 199, 0.14);
+  --border-dashed-strong: rgba(213, 209, 199, 0.18);
+  --border-amber-soft: rgba(255, 217, 0, 0.22);
+  --border-amber: rgba(255, 217, 0, 0.35);
 
   /* Typography */
-  --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Structural Rhythm */
-  --rail-width: 68px;
-  --topbar-height: 58px;
-  --section-pad-y: clamp(4.5rem, 9vw, 8.5rem);
-  --gutter: clamp(1.25rem, 4vw, 3.5rem);
-
-  /* Motion Curves (tactile, crisp deceleration) */
+  /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
-
-  /* Layers */
-  --z-base: 1;
-  --z-rail: 40;
-  --z-drawer: 70;
-  --z-menu: 90;
-  --z-grain: 100;
 }
